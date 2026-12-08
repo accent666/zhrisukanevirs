@@ -1,5 +1,5 @@
 const filters = [['all','Все'],['классические','Классика'],['лимитированные','Лимитки'],['острые','Острые'],['мясные','Мясные'],['концептуальные','Необычные']];
-const creators = {sus:'Супер Сус',lit:'Михаил Литвин',eclipse:'Влад А4'};
+const creators = {sus:'Супер Сус',lit:'Михаил Литвин',eclipse:'Влад А4',petrik:'лимитка',kapusta:'лимитка'};
 const photoSources = [
   ['Супер Сус · Фокус','https://focus.ua/ratings/481700-top-50-blogerov-ukrainy-rejting-fokusa/grupa-7/2758/super-sus-vitaliy-lushkov'],
   ['Михаил Литвин · 24СМИ','https://24smi.org/celebrity/100883-mikhail-litvin.html'],
@@ -31,8 +31,8 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
     },[pathname,hash]);
     return h('header',{className:'store-head'},h('div',{className:'head-inner'},
       h(Brand),
-      h('nav',{'aria-label':'Основная навигация'},...[['/catalog','Вкусы'],...games,['/customers','Покупатели']].map(([to,label])=>h(Link,{key:to,to,'aria-current':(pathname.replace(/\/$/,'')+hash)===(to.replace('/#','#'))?'page':undefined},
-        h('span',{className:'mobile-nav-icon','aria-hidden':true},h(({Вкусы:icons.flavors,Кейсы:icons.cases,Апгрейдер:icons.up,Покупатели:icons.user})[label])),label))),
+      h('nav',{'aria-label':'Основная навигация'},...[['/catalog','Вкусы'],...games,['/profile','Профиль']].map(([to,label])=>h(Link,{key:to,to,'aria-current':(pathname.replace(/\/$/,'')+hash)===(to.replace('/#','#'))?'page':undefined},
+        h('span',{className:'mobile-nav-icon','aria-hidden':true},h(({Вкусы:icons.flavors,Кейсы:icons.cases,Апгрейдер:icons.up,Профиль:icons.user})[label])),label))),
       h('div',{className:'head-tools'},
         user && h(Link,{to:'/profile/#donate',className:'balance-pill','aria-label':'Баланс '+balance+' ₽. Донат'},h('span',{'aria-hidden':true},'₽'),balance+' ₽'),
         h('button',{type:'button',onClick:()=>setIsCartOpen(true),'aria-label':'Корзина'},h(icons.cart),totalItems>0&&h('b',null,totalItems)),
@@ -95,7 +95,7 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
       search.set('product',id);
       return '/catalog/?'+search;
     }
-    const sorted=['sus','lit','eclipse',...products.filter(p=>p.category==='классические').map(p=>p.id),...products.filter(p=>!creators[p.id] && p.category!=='классические').map(p=>p.id)].map(byId);
+    const sorted=['sus','lit','eclipse','petrik','kapusta',...products.filter(p=>p.category==='классические').map(p=>p.id),...products.filter(p=>!creators[p.id] && p.category!=='классические').map(p=>p.id)].map(byId);
     const visible=filter==='all'?sorted:sorted.filter(p=>p.category===filter);
     return h('section',{className:'store-catalog store-width',id:'catalog'},
       h('div',{className:'section-title'},h(location.pathname.startsWith('/catalog')?'h1':'h2',null,'Наши вкусы'),h('span',{'aria-live':'polite'},visible.length+' / '+products.length)),
@@ -110,8 +110,8 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
     const [info,setInfo]=useState('');
     useEffect(()=>{if(['#wholesale','#map'].includes(hash))setInfo(hash.slice(1));},[hash]);
     return h('main',null,h(Hero),h(Catalog),h('section',{className:'store-width store-info'},
-      h('h2',null,'Клуб и контакты'),
-      h('div',{className:'info-actions'},link('/customers','Наши постоянные покупатели','outline-button'),
+      h('h2',null,'Твой профиль'),
+      h('div',{className:'info-actions'},link('/profile','Личный кабинет','outline-button'),
         ...[['wholesale','Оптовикам'],['map','Где купить']].map(([id,label])=>h('button',{key:id,'aria-expanded':info===id,onClick:()=>setInfo(info===id?'':id)},label))),
       info==='wholesale'&&h(Wholesale),info==='map'&&h(MapSection)),
       h('footer',{className:'store-width store-foot',id:'footer'},h('span',null,'ЖРИСУКА · Фан-проект'),

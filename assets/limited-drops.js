@@ -9,10 +9,18 @@ const editions = [
     description: 'Угольные треугольники из чёрной кукурузы. Сначала цедра красного апельсина, затем дымная паприка.',
     mascotPose: 'Ягуар глотает солнечную корону'
   },
+  {
+    id: 'petrik', name: 'Жри сука Петрик', price: 199, color: '#b48a63', spiceLevel: 1,
+    description: 'Лимитированный вкус с Петриком и его любимой капусточкой.', mascotPose: 'Просит ещё капусточки'
+  },
+  {
+    id: 'kapusta', name: 'Жри сука Капусточка', price: 199, color: '#9ede51', spiceLevel: 0,
+    description: 'Лимитированный вкус с тем самым парнем из мема «Капусточка».', mascotPose: 'Одобряет хруст'
+  },
 ];
 export const limitedDrops = editions.map(item => ({
   ...item, weight:'100 г', category:'лимитированные',
-  image:new URL('../images/drop-' + ({sus:'sus-portrait', eclipse:'a4'})[item.id] + '.webp', import.meta.url).href
+  image:new URL('../images/drop-' + ({sus:'sus-portrait', eclipse:'a4', petrik:'petrik', kapusta:'kapusta'})[item.id] + '.webp', import.meta.url).href
 }));
 
 const everyday = [

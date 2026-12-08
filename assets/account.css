@@ -1,12 +1,12 @@
 :root {
   --den-lime: #cfff00;
-  --den-purple: #9b00ff;
+  --den-purple: #cfff00;
   --den-line: #ffffff2b;
   --den-muted: #c1b9cb;
 }
 
 .den-profile {
-  font-family: Nunito, sans-serif;
+  font-family: Manrope, Arial, sans-serif;
   min-height: 80vh;
   padding: clamp(6rem, 10vw, 9rem) 1rem 4rem;
   color: #fff;
@@ -26,7 +26,7 @@
   padding: clamp(1.25rem, 5vw, 3rem);
   align-items: center;
   overflow: hidden;
-  border-color: #9b00ff80;
+  border-color: #cfff0080;
   background: linear-gradient(105deg, #190825, #210c33 54%, #44085c);
 }
 .den-hero-mascot {
@@ -42,7 +42,7 @@
 .den-hero-copy { max-width: 66%; }
 .den-kicker { color: var(--den-lime); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .den-hero h1, .den-gate h1, .den-panel h2, .den-dialog h2 {
-  font-family: Bangers, "Russo One", Impact, sans-serif;
+  font-family: Manrope, Arial, sans-serif; font-weight: 800; letter-spacing: -.04em;
   line-height: 1.05;
   overflow-wrap: anywhere;
 }
@@ -68,7 +68,7 @@
   outline: 2px solid var(--den-lime);
   outline-offset: 3px;
 }
-.den-tab[aria-current], .den-tab[aria-pressed="true"] { border-color: #bd71ff; color: var(--den-lime); background: #431663; }
+.den-tab[aria-current], .den-tab[aria-pressed="true"] { border-color: #cfff00; color: var(--den-lime); background: #2b2b18; }
 .den-exit { margin-inline-start: auto; color: #ffb7b7; }
 .den-primary { background: var(--den-lime); color: #1a1020; border-color: transparent; }
 .den-primary:disabled, .den-close:disabled { opacity: .6; cursor: wait; }
@@ -107,13 +107,13 @@
 .den-gate-mascot { max-height: 12rem; margin-inline: auto; filter: drop-shadow(0 0 1.4rem #9b00ff95); }
 
 .den-dialog {
-  font-family: Nunito, sans-serif;
+  font-family: Manrope, Arial, sans-serif;
   margin: auto;
   padding: 0;
   width: min(29rem, calc(100% - 1.5rem));
   max-height: calc(100dvh - 1.5rem);
   color: #fff;
-  border-color: #ae54ff;
+  border-color: #9abf00;
   box-shadow: 0 0 3rem #9b00ff35;
 }
 .den-dialog[open] { animation: den-in 240ms ease-out both; }

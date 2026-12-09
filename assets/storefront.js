@@ -1,5 +1,5 @@
 const filters = [['all','Все'],['классические','Классика'],['лимитированные','Лимитки'],['острые','Острые'],['мясные','Мясные'],['концептуальные','Необычные']];
-const creators = {sus:'Супер Сус',lit:'Михаил Литвин',eclipse:'Влад А4',petrik:'лимитка',kapusta:'лимитка',danik:'лимитка'};
+const creators = {sus:'Супер Сус',lit:'Михаил Литвин',eclipse:'Влад А4',petrik:'Петрик · лимитка',kapusta:'Капусточка · лимитка',danik:'Даник · лимитка'};
 const photoSources = [
   ['Супер Сус · Фокус','https://focus.ua/ratings/481700-top-50-blogerov-ukrainy-rejting-fokusa/grupa-7/2758/super-sus-vitaliy-lushkov'],
   ['Михаил Литвин · 24СМИ','https://24smi.org/celebrity/100883-mikhail-litvin.html'],
@@ -31,7 +31,7 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
     },[pathname,hash]);
     return h('header',{className:'store-head'},h('div',{className:'head-inner'},
       h(Brand),
-      h('nav',{'aria-label':'Основная навигация'},...[['/catalog','Вкусы'],...games,['/profile','Профиль']].map(([to,label])=>h(Link,{key:to,to,'aria-current':(pathname.replace(/\/$/,'')+hash)===(to.replace('/#','#'))?'page':undefined},
+      h('nav',{'aria-label':'Основная навигация'},...[['/catalog','Вкусы'],...games].map(([to,label])=>h(Link,{key:to,to,'aria-current':(pathname.replace(/\/$/,'')+hash)===(to.replace('/#','#'))?'page':undefined},
         h('span',{className:'mobile-nav-icon','aria-hidden':true},h(({Вкусы:icons.flavors,Кейсы:icons.cases,Апгрейдер:icons.up,Профиль:icons.user})[label])),label))),
       h('div',{className:'head-tools'},
         user && h(Link,{to:'/profile/#donate',className:'balance-pill','aria-label':'Баланс '+balance+' ₽. Донат'},h('span',{'aria-hidden':true},'₽'),balance+' ₽'),

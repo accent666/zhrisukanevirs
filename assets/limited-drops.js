@@ -10,17 +10,29 @@ const editions = [
     mascotPose: 'Ягуар глотает солнечную корону'
   },
   {
-    id: 'petrik', name: 'Жри сука Петрик', price: 199, color: '#b48a63', spiceLevel: 1,
-    description: 'Лимитированный вкус с Петриком и его любимой капусточкой.', mascotPose: 'Просит ещё капусточки'
+    id: 'petrik', name: 'Жри сука Петрик', price: 199, color: '#a5ed24', spiceLevel: 1,
+    description: 'Лимитированный вкус с Петриком — зайцем, который обожает капусточку.',
+    mascotPose: 'Уплетает капустный лист'
   },
   {
-    id: 'kapusta', name: 'Жри сука Капусточка', price: 199, color: '#9ede51', spiceLevel: 0,
-    description: 'Лимитированный вкус с тем самым парнем из мема «Капусточка».', mascotPose: 'Одобряет хруст'
+    id: 'kapusta', name: 'Жри сука Капусточка', price: 199, color: '#a5ed24', spiceLevel: 0,
+    description: 'Лимитированный вкус с тем самым парнем и его любимой капусточкой.',
+    mascotPose: 'Хрустит капусточкой'
+  },
+  {
+    id: 'danik', name: 'Жри сука Даник', price: 199, color: '#ff6a1a', spiceLevel: 1,
+    description: 'Лимитированный вкус с Даником. Яркая оранжевая серия для настоящих ценителей начос.',
+    mascotPose: 'Держит треугольник начос'
   },
 ];
+const art = {
+  petrik: '/zhrisukanevirs/images/drop-petrik.webp',
+  kapusta: '/zhrisukanevirs/images/drop-kapusta.webp',
+  danik: '/zhrisukanevirs/images/drop-danik.webp'
+};
 export const limitedDrops = editions.map(item => ({
   ...item, weight:'100 г', category:'лимитированные',
-  image: item.id === 'petrik' ? '/zhrisukanevirs/drop-petrik.webp?v=2' : item.id === 'kapusta' ? '/zhrisukanevirs/drop-kapusta.webp?v=2' : new URL('../images/drop-' + ({sus:'sus-portrait', eclipse:'a4'})[item.id] + '.webp', import.meta.url).href
+  image: art[item.id] || new URL('../images/drop-' + ({sus:'sus-portrait', eclipse:'a4'})[item.id] + '.webp', import.meta.url).href
 }));
 
 const everyday = [

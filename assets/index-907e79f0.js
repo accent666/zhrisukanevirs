@@ -1,5 +1,5 @@
 import {storefront} from "./storefront.js?v=12";
-import {limitedDrops,everydayChips} from "./limited-drops.js?v=6";
+import {limitedDrops,everydayChips} from "./limited-drops.js?v=7";
 import {createClub, limitedChip} from "./chip-club.js?v=11";
 import {createAccountUI} from "./account-ui.js?v=11";
 import {newFlavors} from "./new-flavors.js";

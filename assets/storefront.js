@@ -1,5 +1,5 @@
 const filters = [['all','Все'],['классические','Классика'],['лимитированные','Лимитки'],['острые','Острые'],['мясные','Мясные'],['концептуальные','Необычные']];
-const creators = {sus:'Супер Сус',lit:'Михаил Литвин',eclipse:'Влад А4',petrik:'лимитка',kapusta:'лимитка'};
+const creators = {sus:'Супер Сус',lit:'Михаил Литвин',eclipse:'Влад А4',petrik:'лимитка',kapusta:'лимитка',danik:'лимитка'};
 const photoSources = [
   ['Супер Сус · Фокус','https://focus.ua/ratings/481700-top-50-blogerov-ukrainy-rejting-fokusa/grupa-7/2758/super-sus-vitaliy-lushkov'],
   ['Михаил Литвин · 24СМИ','https://24smi.org/celebrity/100883-mikhail-litvin.html'],
@@ -95,7 +95,7 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
       search.set('product',id);
       return '/catalog/?'+search;
     }
-    const sorted=['sus','lit','eclipse','petrik','kapusta',...products.filter(p=>p.category==='классические').map(p=>p.id),...products.filter(p=>!creators[p.id] && p.category!=='классические').map(p=>p.id)].map(byId);
+    const sorted=['sus','lit','eclipse','petrik','kapusta','danik',...products.filter(p=>p.category==='классические').map(p=>p.id),...products.filter(p=>!creators[p.id] && p.category!=='классические').map(p=>p.id)].map(byId);
     const visible=filter==='all'?sorted:sorted.filter(p=>p.category===filter);
     return h('section',{className:'store-catalog store-width',id:'catalog'},
       h('div',{className:'section-title'},h(location.pathname.startsWith('/catalog')?'h1':'h2',null,'Наши вкусы'),h('span',{'aria-live':'polite'},visible.length+' / '+products.length)),

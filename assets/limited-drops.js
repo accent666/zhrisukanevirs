@@ -20,7 +20,7 @@ const editions = [
 ];
 export const limitedDrops = editions.map(item => ({
   ...item, weight:'100 г', category:'лимитированные',
-  image: item.id === 'petrik' ? new URL('../drop-petrik.webp', import.meta.url).href : item.id === 'kapusta' ? new URL('../drop-kapusta.webp', import.meta.url).href : new URL('../images/drop-' + ({sus:'sus-portrait', eclipse:'a4'})[item.id] + '.webp', import.meta.url).href
+  image: item.id === 'petrik' ? '/zhrisukanevirs/drop-petrik.webp?v=2' : item.id === 'kapusta' ? '/zhrisukanevirs/drop-kapusta.webp?v=2' : new URL('../images/drop-' + ({sus:'sus-portrait', eclipse:'a4'})[item.id] + '.webp', import.meta.url).href
 }));
 
 const everyday = [

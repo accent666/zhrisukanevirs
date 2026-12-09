@@ -149,3 +149,52 @@ body{background:#0c0a0e}
 .head-tools a.balance-pill{width:auto;padding:0 8px;gap:4px;white-space:nowrap;font-size:.85rem}.balance-pill span{border:1px solid;border-radius:50%;padding:1px 3px;font-size:.68rem}
 .head-inner>a:first-child>div{width:3.7rem;height:3.7rem}.head-inner>a:first-child>span{font-size:2rem}
 @media(max-width:650px){.head-inner>a:first-child>div{width:clamp(30px,10vw,48px);height:auto}.head-inner>a:first-child>span{font-size:clamp(1.05rem,5vw,1.55rem)}.head-inner>a:first-child{gap:3px}.head-tools{gap:3px}.head-tools :is(button,a):not(.balance-pill){width:34px}}
+
+/* Final responsive and readability pass */
+#catalog .pack-body h3,
+#catalog .pack-body h3 a,
+.product-details h1 {
+  font-family: Manrope, Arial, sans-serif !important;
+  color: #fff !important;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+#catalog .pack-body small {
+  color: #d7ed91;
+  font-family: Manrope, Arial, sans-serif;
+  font-weight: 800;
+  line-height: 1.35;
+}
+#catalog .pack-body p {
+  color: #d5ceda;
+  line-height: 1.5;
+}
+#catalog .pack-card { min-width: 0; }
+#catalog .pack-buy { margin-top: auto; }
+#catalog .pack-body { display: flex; flex: 1; flex-direction: column; }
+.club-wrap > button.club-action {
+  display: block;
+  width: min(100%, 22rem);
+  margin: 1.5rem auto 0;
+  min-height: 46px;
+}
+@media (min-width: 1100px) {
+  #catalog .pack-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .store-head nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #catalog .pack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #catalog .pack-body h3 { font-size: clamp(1rem, 4vw, 1.2rem); }
+  #catalog .pack-body p { font-size: .82rem; }
+  .store-width, .head-inner, .store-hero {
+    width: min(100% - 1.25rem, 1240px);
+  }
+  .filter-row { gap: .35rem; }
+  .filter-row button { min-height: 40px; }
+}
+@media (max-width: 360px) {
+  #catalog .pack-grid { grid-template-columns: 1fr; }
+  .store-head nav a { font-size: .68rem; }
+}

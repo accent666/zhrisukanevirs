@@ -11,24 +11,24 @@ const editions = [
   },
   {
     id: 'petrik', name: 'Жри сука Петрик', price: 199, color: '#a5ed24', spiceLevel: 1,
-    description: 'Лимитированный вкус с Петриком — зайцем, который обожает капусточку.',
+    description: 'Лимитированный выпуск с зайцем Петриком, который держит большой лист капусты.',
     mascotPose: 'Уплетает капустный лист'
   },
   {
     id: 'kapusta', name: 'Жри сука Капусточка', price: 199, color: '#a5ed24', spiceLevel: 0,
-    description: 'Лимитированный вкус с тем самым парнем и его любимой капусточкой.',
+    description: 'Лимитированный выпуск с мальчиком с упаковки — любителем хрустящей капусточки.',
     mascotPose: 'Хрустит капусточкой'
   },
   {
     id: 'danik', name: 'Жри сука Даник', price: 199, color: '#ff6a1a', spiceLevel: 1,
-    description: 'Лимитированный вкус с Даником. Яркая оранжевая серия для настоящих ценителей начос.',
+    description: 'Лимитированный выпуск с Даником в яркой оранжевой упаковке. Отдельный вкус из новой серии.',
     mascotPose: 'Держит треугольник начос'
   },
 ];
 const art = {
-  petrik: '/zhrisukanevirs/drop-petrik.webp',
-  kapusta: '/zhrisukanevirs/drop-kapusta.webp',
-  danik: '/zhrisukanevirs/drop-danik.webp'
+  petrik: new URL('../drop-petrik.webp', import.meta.url).href,
+  kapusta: new URL('../drop-kapusta.webp', import.meta.url).href,
+  danik: new URL('../drop-danik.webp', import.meta.url).href
 };
 export const limitedDrops = editions.map(item => ({
   ...item, weight:'100 г', category:'лимитированные',

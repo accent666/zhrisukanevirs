@@ -41,9 +41,16 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
   }
   function Hero(){
     return h('section',{className:'store-hero'},h('div',{className:'hero-copy'},
+      h('span',{className:'hero-kicker'},'ФАН-ПРОЕКТ · НАЧОСЫ ИЗ БЕЗДНЫ'),
       h('h1',null,'Начос',h('br'),' из ',h('em',null,'бездны')),
       h('p',null,'Впился зубом — пропал рассудок!'),
-      h('div',{className:'hero-links'},link('/catalog','Выбрать вкус','acid-button'))),
+      h('div',{className:'hero-actions'},
+        link('/catalog','Выбрать вкус','acid-button'),
+        link('/catalog?series=fan','Лимитированные вкусы','hero-secondary')),
+      h('div',{className:'hero-highlights'},
+        h('span',null,'Авторские вкусы'),
+        h('span',null,'Лимитированные серии'),
+        h('span',null,'Кейсы и апгрейдер'))),
       h(Link,{to:'/catalog?series=fan',className:'hero-packs','aria-label':'Открыть фанатскую серию'},
         h('img',{className:'pack-lit',src:byId('lit').image,alt:'LITЖрисука с Михаилом Литвиным',width:720,height:960}),
         h('img',{className:'pack-sus',src:byId('sus').image,alt:'ЖрисукаСус с Супер Сусом',width:720,height:960}),
@@ -105,17 +112,38 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
         h('div',{className:'pack-body'},h('small',null,creators[p.id]?'Фан-серия / '+creators[p.id]:p.category+' / '+p.weight),h('h3',null,h(Link,{to:productUrl(p.id),className:'pack-detail-link'},p.name)),
           h('p',null,p.description),h('div',{className:'pack-buy'},h('strong',null,p.price+' ₽'),h('button',{onClick:()=>addToCart(p)},'Купить')))))));
   }
+  function WholesaleBlock(){
+    return h('section',{id:'wholesale',className:'wholesale-block store-width'},
+      h('div',{className:'wholesale-copy'},
+        h('span',{className:'hero-kicker'},'ДЛЯ МАГАЗИНОВ И ПАРТНЁРОВ'),
+        h('h2',null,'ОПТОВЫЕ ЗАКУПКИ'),
+        h('p',null,'Хочешь продавать ЖРИСУКУ у себя? Давай обсудим сотрудничество.'),
+        h('p',null,'Напиши нам — расскажем про ассортимент, условия и варианты поставки.'),
+        h('a',{href:'https://t.me/zhrisuka',target:'_blank',rel:'noopener noreferrer',className:'acid-button'},'Обсудить опт в Telegram')),
+      h('div',{className:'wholesale-art'},
+        h('img',{src:'/zhrisukanevirs/images/mascot-hero.png',alt:'Маскот ЖРИСУКА'}),
+        h('h3',null,'Стань частью безумия'),
+        h('p',null,'Для магазинов, кафе и тех, кто хочет познакомить с нашими вкусами свою аудиторию.')));
+  }
   function Home(){
-    const {hash}=useLocation();
-    const [info,setInfo]=useState('');
-    useEffect(()=>{if(['#wholesale','#map'].includes(hash))setInfo(hash.slice(1));},[hash]);
-    return h('main',null,h(Hero),h(Catalog),h('section',{className:'store-width store-info'},
-      h('h2',null,'Твой профиль'),
-      h('div',{className:'info-actions'},link('/profile','Личный кабинет','outline-button'),
-        ...[['wholesale','Оптовикам'],['map','Где купить']].map(([id,label])=>h('button',{key:id,'aria-expanded':info===id,onClick:()=>setInfo(info===id?'':id)},label))),
-      info==='wholesale'&&h(Wholesale),info==='map'&&h(MapSection)),
-      h('footer',{className:'store-width store-foot',id:'footer'},h('span',null,'ЖРИСУКА · Фан-проект'),
-        h('details',null,h('summary',null,'Фото для иллюстраций'),...photoSources.map(([title,url])=>h('a',{key:url,href:url},title)))));
+    return h('main',null,h(Hero),h(Catalog),h(WholesaleBlock),h(MapSection),
+      h('footer',{className:'store-foot',id:'footer'},
+        h('div',{className:'store-footer-main'},
+          h('div',{className:'store-footer-brand'},h(Brand),
+            h('p',null,'Самые злые начос в галактике. Создано для тех, кто не боится вкуса.')),
+          h('div',{className:'store-footer-col'},h('h3',null,'Навигация'),
+            h(Link,{to:'/'},'Главная'),h(Link,{to:'/catalog'},'Каталог'),
+            h('a',{href:'#wholesale'},'Оптовикам'),h('a',{href:'#map'},'Где купить')),
+          h('div',{className:'store-footer-col'},h('h3',null,'Разделы'),
+            h(Link,{to:'/club/#cases'},'Кейсы'),h(Link,{to:'/club/#upgrade'},'Апгрейдер'),
+            h(Link,{to:'/profile'},'Личный кабинет')),
+          h('div',{className:'store-footer-col'},h('h3',null,'Следи за безумием'),
+            h('a',{href:'https://t.me/zhrisuka',target:'_blank',rel:'noopener noreferrer'},'Telegram'),
+            h('a',{href:'https://vk.com/zhrisuka',target:'_blank',rel:'noopener noreferrer'},'ВКонтакте'),
+            h('a',{href:'https://instagram.com/zhrisuka',target:'_blank',rel:'noopener noreferrer'},'Instagram'))),
+        h('div',{className:'store-footer-bottom'},
+          h('span',null,'ЖРИСУКА © 2026 · Фан-проект'),
+          h('span',null,'Сделано с безумием в Мурино'))));
   }
   return {Header,Home,Catalog};
 }

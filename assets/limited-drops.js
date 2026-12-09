@@ -26,9 +26,9 @@ const editions = [
   },
 ];
 const art = {
-  petrik: '/zhrisukanevirs/images/drop-petrik.webp',
-  kapusta: '/zhrisukanevirs/images/drop-kapusta.webp',
-  danik: '/zhrisukanevirs/images/drop-danik.webp'
+  petrik: '/zhrisukanevirs/drop-petrik.webp',
+  kapusta: '/zhrisukanevirs/drop-kapusta.webp',
+  danik: '/zhrisukanevirs/drop-danik.webp'
 };
 export const limitedDrops = editions.map(item => ({
   ...item, weight:'100 г', category:'лимитированные',

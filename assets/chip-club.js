@@ -7,14 +7,14 @@ export const limitedChip = {
 
 const picture = name => new URL('../images/' + name + '.webp', import.meta.url).href;
 const cases = [
-  {name:'Классика чипсов', slug:'classic', price:199, ids:['cheese','cream','crab','tomato','salt','bacon']},
-  {name:'Острые перцы', slug:'fire', price:229, ids:['dragon','mushroom','mango','cheddar']},
-  {name:'Блогерские лимитки', slug:'underground', price:299, ids:['sus','lit','eclipse','petrik','kapusta','danik','lux','siphon','three-hairs']},
-  {name:'Бекон и BBQ', slug:'meat', price:199, ids:['troll','bacon']},
-  {name:'Морские вкусы', slug:'sea', price:199, ids:['crab','kraken','shark','salt']},
-  {name:'Фрукты и васаби', slug:'orbit', price:219, ids:['alien','wasabi','mango']},
-  {name:'Сырное ассорти', slug:'cheese', price:199, ids:['cheese','cheddar','troll','shark']},
-  {name:'Зелень и овощи', slug:'garden', price:199, ids:['tomato','cream','mushroom','wasabi']}
+  {name:'Классика чипсов', slug:'classic', price:169, ids:['cheese','cream','crab','tomato','salt','bacon']},
+  {name:'Острые перцы', slug:'fire', price:189, ids:['dragon','mushroom','mango','cheddar']},
+  {name:'Блогерские лимитки', slug:'underground', price:239, ids:['sus','lit','eclipse','petrik','kapusta','danik','lux','siphon','three-hairs']},
+  {name:'Бекон и BBQ', slug:'meat', price:169, ids:['troll','bacon']},
+  {name:'Морские вкусы', slug:'sea', price:169, ids:['crab','kraken','shark','salt']},
+  {name:'Фрукты и васаби', slug:'orbit', price:189, ids:['alien','wasabi','mango']},
+  {name:'Сырное ассорти', slug:'cheese', price:169, ids:['cheese','cheddar','troll','shark']},
+  {name:'Зелень и овощи', slug:'garden', price:169, ids:['tomato','cream','mushroom','wasabi']}
 
 ];
 const empty = () => ({crumbs: 0, chips: {}});

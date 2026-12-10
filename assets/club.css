@@ -170,3 +170,43 @@
 .case-prize-choice strong{font-size:.9rem;line-height:1.25}
 .case-prize-choice small{color:#d5c9dd;font-weight:700}
 .case-prize-choice.is-selected{border-color:#cfff00;box-shadow:0 0 0 2px #cfff0033;background:#1b2010}
+
+
+/* Roulette return: keep the pointer, reel and all game controls centred. */
+.club-page .club-wrap>h1,.club-page .case-intro,.club-page .case-price-summary,
+.club-page .demo-note,.club-page .demo-balance,.club-page .club-result-text,
+.club-page .club-error{text-align:center;margin-inline:auto}
+.case-detail-panel{display:grid;justify-items:center;gap:1.15rem;text-align:center}
+.case-detail-panel>.case-intro{max-width:52rem}
+.case-detail-panel .drop-reel{width:min(100%,46rem);height:132px;margin:.3rem auto}
+.case-detail-panel .case-detail-grid{width:100%;max-width:68rem}
+.case-detail-panel .case-detail-grid article{text-align:center;justify-items:center}
+.case-detail-panel .case-detail-grid img{max-width:9rem}
+.case-detail-panel .case-price-summary{width:min(100%,32rem)}
+.case-detail-panel .case-buy-button{justify-self:center}
+.trade-panel{display:grid;justify-items:center;gap:1.1rem;text-align:center}
+.trade-panel>.case-intro{max-width:54rem}
+.trade-panel .upgrade-dial{width:min(54vw,230px);margin:1rem auto 1.4rem}
+.trade-panel .upgrade-columns{width:100%;max-width:58rem;text-align:left}
+.trade-panel .upgrade-column{min-height:100%}
+.trade-panel .upgrade-options{justify-content:center}
+.trade-panel .upgrade-options>span{text-align:center}
+.trade-panel .trade-action{justify-self:center;width:min(100%,24rem);margin:0 auto}
+.upgrade-prize-card{display:grid;justify-items:center;gap:.45rem;padding:.75rem;border:1px solid #55415f;border-radius:.9rem;background:#1a1420;text-align:center}
+.upgrade-prize-card img{width:5.5rem;height:7rem;object-fit:contain;border-radius:.45rem}
+.upgrade-prize-card strong{color:#f8f2fb}
+.upgrade-prize-card span{color:#d4ff41;font-weight:800}
+.cart-shell footer{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;align-items:center}
+.cart-shell footer .cart-checkout{grid-column:1/-1;width:100%;min-height:3rem;border:0;border-radius:.8rem;background:#cfff00;color:#17121a;font:inherit;font-weight:950;cursor:pointer}
+.cart-shell footer .cart-checkout:disabled{opacity:.55;cursor:not-allowed}
+.cart-notice{padding:.8rem 1rem;border:1px solid #745b84;border-radius:.8rem;background:#211829;color:#fff;text-align:center}
+.cart-lines article{align-items:center}
+.cart-qty{display:flex;justify-content:flex-end;align-items:center}
+.cart-qty .cart-remove{min-height:2.6rem;padding:.55rem 1rem;border-radius:.7rem}
+@media(max-width:680px){
+ .case-detail-panel{padding:.9rem}
+ .case-detail-panel .drop-reel{height:112px}
+ .trade-panel .upgrade-dial{width:min(64vw,205px)}
+ .trade-panel .upgrade-columns{grid-template-columns:1fr}
+ .cart-shell footer{grid-template-columns:1fr 1fr}
+}

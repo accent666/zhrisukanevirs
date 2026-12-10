@@ -1,5 +1,5 @@
 const filters = [['all','Все'],['классические','Классика'],['лимитированные','Лимитки'],['острые','Острые'],['мясные','Мясные'],['концептуальные','Необычные']];
-const creators = {sus:'Супер Сус',lit:'Михаил Литвин',eclipse:'Влад А4',petrik:'Петрик · лимитка',kapusta:'Капусточка · лимитка',danik:'Даник · лимитка'};
+const creators = {sus:'Супер Сус',lit:'Михаил Литвин',eclipse:'Влад А4',petrik:'Петрик · лимитка',kapusta:'Капусточка · лимитка',danik:'Даник · лимитка',lux:'Роскошный · лимитка',siphon:'Сифон · лимитка','three-hairs':'Три волосины · лимитка'};
 const photoSources = [
   ['Супер Сус · Фокус','https://focus.ua/ratings/481700-top-50-blogerov-ukrainy-rejting-fokusa/grupa-7/2758/super-sus-vitaliy-lushkov'],
   ['Михаил Литвин · 24СМИ','https://24smi.org/celebrity/100883-mikhail-litvin.html'],

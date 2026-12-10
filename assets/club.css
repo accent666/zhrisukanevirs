@@ -84,3 +84,43 @@
 .dial-arm.spinning {animation:chip-spin var(--run) cubic-bezier(.18,.69,.14,1) both}
 @keyframes chip-spin {from {transform:rotate(0)} to {transform:rotate(var(--angle))}}
 @media(prefers-reduced-motion:reduce){.drop-track.rolling,.dial-arm.spinning{animation-duration:0s}}
+
+/* Case bundles and guaranteed collection exchange */
+.club-page{padding-top:clamp(2rem,4vw,4rem);font-family:Manrope,Arial,sans-serif}
+.club-wrap{max-width:82rem}
+.case-gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.case-gallery>a{min-height:16rem;padding:1.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;text-align:center;border:1px solid #594465;border-radius:1.25rem;background:radial-gradient(ellipse at 50% 0,#452353,#1a1420 72%);box-shadow:0 12px 30px #0005;transition:transform .18s ease,border-color .18s ease}
+.case-gallery>a:hover{transform:translateY(-4px);border-color:#cfff00}
+.case-gallery .crate-stack{height:8.2rem;display:flex;align-items:center;justify-content:center;gap:-.8rem;width:100%}
+.case-gallery .crate-stack img{width:27%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 12px #0009);margin-inline:-.35rem}
+.case-gallery>a strong{font-size:1.15rem;line-height:1.2}
+.case-gallery>a small{font-size:.9rem;color:#d4ff41;font-weight:800}
+.case-open{margin-top:.25rem;padding:.55rem .9rem;border-radius:.65rem;background:#cfff00;color:#17121a;font-weight:900}
+.product-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 1.1rem;padding:.65rem 1rem;border:1px solid #655273;border-radius:.75rem;background:#211928;color:#f8f2fb;font-weight:850;text-decoration:none}
+.product-back:hover{border-color:#cfff00;color:#cfff00}
+.case-detail-panel,.trade-panel{padding:clamp(1rem,3vw,2rem);border:1px solid #594465;border-radius:1.35rem;background:radial-gradient(ellipse at 90% 0,#42204f88,transparent 55%),#18121e}
+.case-intro{max-width:58rem;margin-bottom:1.2rem}
+.case-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.8rem}
+.case-detail-grid article{min-width:0;padding:.65rem;border:1px solid #45364d;border-radius:.9rem;background:#100d14;display:grid;gap:.5rem}
+.case-detail-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:.5rem}
+.case-detail-grid article strong{font-size:.9rem;line-height:1.25}
+.case-detail-grid article small{color:#d5c9dd}
+.case-price-summary{display:grid;grid-template-columns:1fr auto;gap:.55rem 1rem;max-width:32rem;margin:1.4rem 0 1rem;padding:1rem;border:1px solid #55415f;border-radius:.85rem;background:#100d14}
+.case-price-summary strong{font-size:1.25rem;color:#d4ff41}
+.demo-note{font-size:.86rem;color:#bfb3c8}
+.case-buy-button,.trade-action{display:block;width:min(100%,25rem);min-height:48px;margin:1rem auto 0;text-align:center;justify-self:center}
+.club-result-text{padding:.8rem 1rem;border-radius:.8rem;background:#202817;border:1px solid #637b2b;color:#e5ffad}
+.club-error{padding:.8rem 1rem;border-radius:.8rem;background:#32191d;color:#ffb5b5}
+.trade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.trade-grid label,.trade-calculation label{display:grid;gap:.5rem;color:#e8dfee;font-weight:800}
+.trade-grid select,.trade-calculation input{width:100%;min-height:48px;padding:.7rem .8rem;border:1px solid #655273;border-radius:.75rem;background:#211928;color:#fff;font:inherit}
+.trade-calculation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1rem;padding:1rem;border:1px solid #4d3a56;border-radius:.9rem;background:#100d14}
+.trade-calculation>div{display:grid;gap:.35rem;align-content:center}
+.trade-calculation span{font-size:.82rem;color:#c9bfd0}
+.trade-calculation strong{color:#d4ff41;font-size:1.15rem}
+.trade-calculation label{grid-column:1/-1}
+.demo-balance{margin-top:1rem;color:#d4ff41;font-weight:850}
+@media(min-width:1200px){.case-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.case-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.case-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.case-gallery>a{min-height:13rem;padding:.8rem}.case-gallery .crate-stack{height:6.5rem}.case-gallery>a strong{font-size:.98rem}.trade-grid{grid-template-columns:1fr}.trade-calculation{grid-template-columns:1fr 1fr}.trade-calculation label{grid-column:1/-1}.case-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.case-gallery{grid-template-columns:1fr}}

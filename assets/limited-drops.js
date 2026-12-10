@@ -24,11 +24,29 @@ const editions = [
     description: 'Лимитированный выпуск с Даником в яркой оранжевой упаковке. Отдельный вкус из новой серии.',
     mascotPose: 'Держит треугольник начос'
   },
+  {
+    id: 'lux', name: 'Тхрисука Роскошный', price: 249, color: '#f5c84b', spiceLevel: 1,
+    description: 'Роскошная лимитка в чёрно-золотом оформлении с золотой молнией и хрустящими начос.',
+    mascotPose: 'Дегустирует золотой начос'
+  },
+  {
+    id: 'siphon', name: 'Жрисука Сифон', price: 229, color: '#21d5e8', spiceLevel: 2,
+    description: 'Электрическая лимитированная серия с Сифоном, яркими молниями и насыщенным хрустом.',
+    mascotPose: 'Заряжает пачку энергией'
+  },
+  {
+    id: 'three-hairs', name: 'Три волосины · Уличный', price: 219, color: '#f04bba', spiceLevel: 1,
+    description: 'Уличная лимитка с фирменным дерзким оформлением и треугольными начос.',
+    mascotPose: 'Хрустит начос на районе'
+  },
 ];
 const art = {
   petrik: new URL('../drop-petrik.webp', import.meta.url).href,
   kapusta: new URL('../drop-kapusta.webp', import.meta.url).href,
-  danik: new URL('../drop-danik.webp', import.meta.url).href
+  danik: new URL('../drop-danik.webp', import.meta.url).href,
+  lux: new URL('../images/drop-lux.webp', import.meta.url).href,
+  siphon: new URL('../images/drop-siphon.webp', import.meta.url).href,
+  'three-hairs': new URL('../images/drop-three-hairs.webp', import.meta.url).href
 };
 export const limitedDrops = editions.map(item => ({
   ...item, weight:'100 г', category:'лимитированные',

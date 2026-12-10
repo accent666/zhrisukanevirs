@@ -17,45 +17,7 @@ const cases = [
   {name:'Зелень и овощи', slug:'garden', price:139, ids:['tomato','cream','mushroom','wasabi']}
 
 ];
-const rarityLevels = {
-  'классические': ['Обычная', 1],
-  'мясные': ['Необычная', 2],
-  'острые': ['Необычная', 2],
-  'концептуальные': ['Редкая', 4],
-  'лимитированные': ['Лимитка', 8]
-};
-const rarity = p => rarityLevels[p.category];
-function offersFor(stake, products) {
-  if (!stake) return [];
-  const level = rarity(stake)[1];
-  const used = new Set();
-  const offers = [];
-  for (const factor of [2,3,4,6]) {
-    const candidates = products.filter(p => p.id !== stake.id && !used.has(p.id) &&
-      rarity(p)[1] >= level && Number.isInteger(level * factor / rarity(p)[1]));
-    candidates.sort((a,b) => rarity(b)[1] - rarity(a)[1] || a.id.localeCompare(b.id));
-    const prize = candidates[0];
-    if (!prize) continue;
-    used.add(prize.id);
-    offers.push({prize, factor, count:level * factor / rarity(prize)[1], chance:90 / factor});
-  }
-  return offers;
-}
-const percent = value => value.toLocaleString('ru-RU') + '%';
 const empty = () => ({crumbs: 0, chips: {}});
-const tiers = {2:[70,30],3:[55,30,15],4:[45,30,17,8],6:[33,25,18,12,8,4],9:[25,18,14,12,10,8,6,4,3]};
-function dropFrom(box) {
-  let roll=random()*100;
-  const chances=tiers[box.ids.length];
-  for (let i=0;i<chances.length;i++) {
-    roll-=chances[i];
-    if (roll<0) return box.ids[i];
-  }
-  return box.ids[box.ids.length-1];
-}
-const motionMs = 2800;
-const winnerSlot = 28;
-const random = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
 export function createClub(React, products, useAccount, useCart, useLocation, Link) {
   const h = React.createElement;
   const {useState, useEffect, useRef} = React;

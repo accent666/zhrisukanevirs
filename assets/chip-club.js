@@ -177,8 +177,9 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
     async function upgrade() {
       if(busy||!source||!target||(items[source.id]||0)<1)return;
       setBusy(true);setError('');setNotice('');setLastPrize(null);setWinner(null);
-      const roll=Math.random()*360;
       const won=Math.random()*100<chance;
+      const sector=chance*3.6;
+      const roll=won?Math.random()*sector:sector+Math.random()*(360-sector);
       const key=round+1;setRound(key);setWheel({key,angle:1440+roll,duration:reduced?0:2600});
       try {
         if(!reduced)await delay(2650);

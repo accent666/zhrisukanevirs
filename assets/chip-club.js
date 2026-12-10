@@ -146,8 +146,9 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
     const [winner,setWinner]=useState(null);
     const source=products.find(p=>p.id===sourceId);
     const owned=products.filter(p=>(items[p.id]||0)>0);
-    const targetOptions=source?products.filter(p=>p.id!==source.id&&p.price>=Math.ceil(source.price*multiplier)): [];
-    const target=targetOptions[0]||null;
+    const targetOptions=source?products.filter(p=>p.id!==source.id&&p.price>source.price).sort((a,b)=>a.price-b.price): [];
+    const multiplierIndex=[2,3,4,6].indexOf(multiplier);
+    const target=targetOptions.length?targetOptions[Math.min(targetOptions.length-1,Math.max(0,multiplierIndex)*2)]:null;
     const caseItems=box.ids.map(id=>product(id)).filter(Boolean);
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -207,9 +208,8 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
       notice&&h('p',{role:'status',className:'club-result-text'},notice),error&&h('p',{role:'alert',className:'club-error'},error),
       h('p',{className:'demo-balance'},'Демо-баланс: '+balance+' ₽'));
 
-    const minimum=source?Math.ceil(source.price*multiplier):0;
-    const eligible=source?products.filter(p=>p.id!==source.id&&p.price>=minimum):[];
-    const prize=eligible[0]||null;
+    const eligible=source?products.filter(p=>p.id!==source.id&&p.price>source.price).sort((a,b)=>a.price-b.price):[];
+    const prize=eligible.length?eligible[Math.min(eligible.length-1,Math.max(0,[2,3,4,6].indexOf(multiplier))*2)]:null;
     const sectors=chance;
     const selectedAngle=wheel?.angle||0;
     return h('section',{className:'trade-panel'},

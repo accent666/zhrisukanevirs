@@ -1,4 +1,4 @@
-import {registerAccount, logIn, restoreSession, endSession, onSessionChange, updateAccount} from './account-db.js?v=12';
+import {registerAccount, logIn, restoreSession, endSession, onSessionChange, updateAccount} from './account-db.js?v=13';
 import {limitedDrops, everydayChips} from './limited-drops.js?v=14';
 import {newFlavors} from './new-flavors.js?v=2';
 

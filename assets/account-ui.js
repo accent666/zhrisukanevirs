@@ -64,7 +64,7 @@ export function createAccountUI(React, Context, useUser, useNavigate, useLocatio
 
     return el(Context.Provider, {value: {
       user: account?.profile ?? null, restoring, authenticate, logout, isAuthOpen, setIsAuthOpen,
-      balance: account?.balance ?? 0, chips: account?.chips ?? {}, transact: save,
+      balance: account?.balance ?? 0, chips: account?.chips ?? {}, inventory: account?.inventory ?? {}, deliveryRequests: account?.deliveryRequests ?? [], transact: save,
       orders: account?.orders ?? [], teeth: account?.teeth ?? 0,
       updateProfile: profile => save(record => {
         for (const field of ['name', 'phone', 'city', 'address']) {

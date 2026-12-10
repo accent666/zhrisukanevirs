@@ -106,7 +106,7 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
     const visible=filter==='all'?sorted:sorted.filter(p=>p.category===filter);
     return h('section',{className:'store-catalog store-width',id:'catalog'},
       h('div',{className:'section-title'},h(location.pathname.startsWith('/catalog')?'h1':'h2',null,'Наши вкусы'),h('span',{'aria-live':'polite'},visible.length+' / '+products.length)),
-      h('label',{className:'filter-select-label'},h('span',null,'Категория вкуса'),h('select',{value:filter,onChange:e=>setFilter(e.target.value),'aria-label':'Выбрать категорию вкуса'},...filters.map(([id,label])=>h('option',{key:id,value:id},label)))),
+      h('div',{className:'catalog-filter'},h('label',{htmlFor:'catalog-category'},'ФИЛЬТР ВКУСОВ'),h('select',{id:'catalog-category',value:filter,onChange:e=>setFilter(e.target.value),'aria-label':'Фильтр по категории'},...filters.map(([id,label])=>h('option',{key:id,value:id},label)))),
       h('div',{className:'pack-grid'},...visible.map(p=>h('article',{key:p.id,className:'den-catalog-card pack-card',style:{'--ink':p.color}},
         h('img',{src:p.image,alt:p.name,loading:'lazy',decoding:'async',width:480,height:640}),
         h('div',{className:'pack-body'},h('small',null,creators[p.id]?'Фан-серия / '+creators[p.id]:p.category+' / '+p.weight),h('h3',null,h(Link,{to:productUrl(p.id),className:'pack-detail-link'},p.name)),

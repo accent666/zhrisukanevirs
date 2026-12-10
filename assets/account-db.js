@@ -43,8 +43,8 @@ async function hashPassword(password, salt) {
   return Array.from(new Uint8Array(bits), n => n.toString(16).padStart(2, '0')).join('');
 }
 
-function publicAccount({profile, orders, teeth, balance, chips}) {
-  return {profile, orders, teeth, balance, chips};
+function publicAccount({profile, orders, teeth, balance, chips, inventory = {}, deliveryRequests = []}) {
+  return {profile, orders, teeth, balance, chips, inventory, deliveryRequests};
 }
 
 export async function registerAccount({email, name, password}) {
@@ -55,7 +55,7 @@ export async function registerAccount({email, name, password}) {
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const account = {
     email, salt, passwordHash: await hashPassword(password, salt),
-    profile: {email, name, phone: '', city: '', address: ''}, orders: [], teeth: 0, balance: 300, chips: {}
+    profile: {email, name, phone: '', city: '', address: ''}, orders: [], teeth: 0, balance: 300, chips: {}, inventory: {}, deliveryRequests: []
   };
   try {
     await request('accounts', 'readwrite', table => table.add(account));
@@ -130,6 +130,9 @@ export async function updateAccount(email, edit) {
       try {
         account = query.result;
         if (!account) throw new Error('Аккаунт не найден.');
+        account.inventory ||= {};
+        account.deliveryRequests ||= [];
+        account.chips ||= {};
         edit(account);
         table.put(account);
       } catch (error) {

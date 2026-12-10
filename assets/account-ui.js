@@ -1,12 +1,13 @@
 import {registerAccount, logIn, restoreSession, endSession, onSessionChange, updateAccount} from './account-db.js?v=12';
 import {limitedDrops, everydayChips} from './limited-drops.js?v=14';
+import {newFlavors} from './new-flavors.js?v=2';
 
 const mascot = new URL('../images/mascot-hero.png', import.meta.url).href;
 const fields = [['name', 'Имя', 'name'], ['email', 'Почта', 'email'],
   ['phone', 'Телефон', 'tel'], ['city', 'Город', 'address-level2'],
   ['address', 'Адрес', 'street-address']];
 const tabs = [['orders', 'Мои заказы'], ['inventory', 'Инвентарь'], ['profile', 'Профиль'], ['teeth', 'Зубы'], ['donate','Донат']];
-const inventoryProducts = [...everydayChips, ...limitedDrops,
+const inventoryProducts = [...everydayChips, ...limitedDrops, ...newFlavors,
   ...[['dragon','Сопли Дракона','classic-dragon',149],['mushroom','Ядерный Гриб','classic-mushroom',149],
     ['troll','Сытый Тролль','classic-troll',159],['shark','Челюсть Акулы','classic-shark',169],
     ['alien','Плевок Инопланетянина','classic-alien',179],['kraken','Клятва Кракена','classic-kraken',149]]
@@ -215,7 +216,7 @@ export function createAccountUI(React, Context, useUser, useNavigate, useLocatio
               el('p', null, 'Пока ни одного заказа. Пора пополнить запасы хруста.'),
               button('В каталог', () => navigate('/catalog'), 'den-primary'))),
           tab === 'inventory' && el('div', {className:'den-inventory'},
-            el('p',null,'Здесь хранятся призы из кейсов и апгрейдера. Они не попадают в корзину и доставляются бесплатно.'),
+            el('p',null,'Здесь хранятся призы из кейсов и апгрейдера. Они не попадают в корзину. Заявка сохраняется в этом браузере; для реальной обработки магазином нужен подключённый сервер.'),
             Object.entries(inventory).filter(([,quantity])=>quantity>0).length
               ? el('div',{className:'den-inventory-grid'},...Object.entries(inventory).filter(([,quantity])=>quantity>0).map(([id,quantity])=>{
                   const item=inventoryProducts.find(product=>product.id===id);

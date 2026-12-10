@@ -6,7 +6,11 @@ const fields = [['name', 'Имя', 'name'], ['email', 'Почта', 'email'],
   ['phone', 'Телефон', 'tel'], ['city', 'Город', 'address-level2'],
   ['address', 'Адрес', 'street-address']];
 const tabs = [['orders', 'Мои заказы'], ['inventory', 'Инвентарь'], ['profile', 'Профиль'], ['teeth', 'Зубы'], ['donate','Донат']];
-const inventoryProducts = [...everydayChips, ...limitedDrops];
+const inventoryProducts = [...everydayChips, ...limitedDrops,
+  ...[['dragon','Сопли Дракона','classic-dragon',149],['mushroom','Ядерный Гриб','classic-mushroom',149],
+    ['troll','Сытый Тролль','classic-troll',159],['shark','Челюсть Акулы','classic-shark',169],
+    ['alien','Плевок Инопланетянина','classic-alien',179],['kraken','Клятва Кракена','classic-kraken',149]]
+    .map(([id,name,image,price])=>({id,name,price,image:new URL('../images/'+image+'.webp',import.meta.url).href}))];
 const rubles = new Intl.NumberFormat('ru-RU', {style: 'currency', currency: 'RUB', maximumFractionDigits: 0});
 
 function errorText(error) {

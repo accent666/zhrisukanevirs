@@ -44,9 +44,9 @@ const art = {
   petrik: new URL('../drop-petrik.webp', import.meta.url).href,
   kapusta: new URL('../drop-kapusta.webp', import.meta.url).href,
   danik: new URL('../drop-danik.webp', import.meta.url).href,
-  lux: new URL('../images/drop-lux.webp', import.meta.url).href,
-  siphon: new URL('../images/drop-siphon.webp', import.meta.url).href,
-  'three-hairs': new URL('../images/drop-three-hairs.webp', import.meta.url).href
+  lux: new URL('../Gemini_Generated_Image_iq02udiq02udiq02.jpeg', import.meta.url).href,
+  siphon: new URL('../Gemini_Generated_Image_3mrujb3mrujb3mru.jpeg', import.meta.url).href,
+  'three-hairs': new URL('../Gemini_Generated_Image_u98pz7u98pz7u98p.jpeg', import.meta.url).href
 };
 export const limitedDrops = editions.map(item => ({
   ...item, weight:'100 г', category:'лимитированные',

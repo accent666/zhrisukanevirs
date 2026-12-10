@@ -95,7 +95,7 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
             total,items:[{name:item.name,quantity:count,price}]});
           record.teeth += Math.floor(total / 100);
         });
-        notice = 'Покупка оформлена: '+item.name+' ×'+count+'. Списано '+total+' ₽ демо-баланса.';
+        notice = 'Покупка оформлена: '+item.name+' ×'+count+'. Списано '+(item.price*count)+' ₽ демо-баланса.';
       } catch (error) { notice=error.message; }
       window.dispatchEvent(new CustomEvent('purchase-notice',{detail:notice}));
       setIsCartOpen(true);

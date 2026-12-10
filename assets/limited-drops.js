@@ -42,8 +42,8 @@ const editions = [
 ];
 const art = {
   petrik: new URL('../drop-petrik.webp', import.meta.url).href,
-  kapusta: new URL('../drop-danik.webp', import.meta.url).href,
-  danik: new URL('../drop-kapusta.webp', import.meta.url).href,
+  kapusta: new URL('../drop-kapusta.webp', import.meta.url).href,
+  danik: new URL('../drop-danik.webp', import.meta.url).href,
   lux: new URL('../Gemini_Generated_Image_iq02udiq02udiq02.jpeg', import.meta.url).href,
   siphon: new URL('../Gemini_Generated_Image_3mrujb3mrujb3mru.jpeg', import.meta.url).href,
   'three-hairs': new URL('../Gemini_Generated_Image_u98pz7u98pz7u98p.jpeg', import.meta.url).href

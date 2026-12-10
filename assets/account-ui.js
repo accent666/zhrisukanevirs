@@ -1,10 +1,12 @@
-import {registerAccount, logIn, restoreSession, endSession, onSessionChange, updateAccount} from './account-db.js?v=11';
+import {registerAccount, logIn, restoreSession, endSession, onSessionChange, updateAccount} from './account-db.js?v=12';
+import {limitedDrops, everydayChips} from './limited-drops.js?v=14';
 
 const mascot = new URL('../images/mascot-hero.png', import.meta.url).href;
 const fields = [['name', 'Имя', 'name'], ['email', 'Почта', 'email'],
   ['phone', 'Телефон', 'tel'], ['city', 'Город', 'address-level2'],
   ['address', 'Адрес', 'street-address']];
-const tabs = [['orders', 'Мои заказы'], ['profile', 'Профиль'], ['teeth', 'Зубы'], ['donate','Донат']];
+const tabs = [['orders', 'Мои заказы'], ['inventory', 'Инвентарь'], ['profile', 'Профиль'], ['teeth', 'Зубы'], ['donate','Донат']];
+const inventoryProducts = [...everydayChips, ...limitedDrops];
 const rubles = new Intl.NumberFormat('ru-RU', {style: 'currency', currency: 'RUB', maximumFractionDigits: 0});
 
 function errorText(error) {
@@ -133,7 +135,7 @@ export function createAccountUI(React, Context, useUser, useNavigate, useLocatio
   }
 
   function MemberProfile({user}) {
-    const {orders, teeth, logout, updateProfile,balance,transact} = useUser();
+    const {orders, teeth, logout, updateProfile,balance,transact,inventory = {},deliveryRequests = []} = useUser();
     const navigate = useNavigate();
     const route=useLocation();
     const [tab, setTab] = useState(route.hash==='#donate'?'donate':'orders');
@@ -142,6 +144,29 @@ export function createAccountUI(React, Context, useUser, useNavigate, useLocatio
     useEffect(()=>{if(route.hash==='#donate')setTab('donate');},[route.key]);
     const discount = Math.min(Math.floor(teeth / 100) * 10, 50);
     const progress = discount === 50 ? 100 : teeth % 100;
+
+    async function requestDelivery() {
+      const items = Object.entries(inventory).filter(([, quantity]) => quantity > 0)
+        .map(([id, quantity]) => ({id, quantity, name: inventoryProducts.find(item => item.id === id)?.name || id}));
+      if (!items.length) { setMessage({error:true,text:'Инвентарь пуст.'}); return; }
+      if (!user.address?.trim() || !user.city?.trim()) {
+        setMessage({error:true,text:'Сначала укажи город и адрес в разделе «Профиль».'});
+        setTab('profile');
+        return;
+      }
+      setBusy(true); setMessage(null);
+      try {
+        const request = {id:'DEL-'+Date.now().toString(36).toUpperCase(),date:new Date().toLocaleDateString('ru-RU'),
+          status:'Заявка создана · без оплаты',city:user.city,address:user.address,items};
+        await transact(record => {
+          record.deliveryRequests ||= [];
+          record.deliveryRequests.unshift(request);
+          for (const item of items) delete record.inventory[item.id];
+        });
+        setMessage({text:'Заявка на доставку создана. Оплата не требуется.'});
+      } catch (error) { setMessage({error:true,text:errorText(error)}); }
+      finally { setBusy(false); }
+    }
 
     async function saveProfile(event) {
       event.preventDefault();
@@ -185,6 +210,25 @@ export function createAccountUI(React, Context, useUser, useNavigate, useLocatio
             : el('div', {className: 'den-empty'},
               el('p', null, 'Пока ни одного заказа. Пора пополнить запасы хруста.'),
               button('В каталог', () => navigate('/catalog'), 'den-primary'))),
+          tab === 'inventory' && el('div', {className:'den-inventory'},
+            el('p',null,'Здесь хранятся призы из кейсов и апгрейдера. Они не попадают в корзину и доставляются бесплатно.'),
+            Object.entries(inventory).filter(([,quantity])=>quantity>0).length
+              ? el('div',{className:'den-inventory-grid'},...Object.entries(inventory).filter(([,quantity])=>quantity>0).map(([id,quantity])=>{
+                  const item=inventoryProducts.find(product=>product.id===id);
+                  return el('article',{className:'den-inventory-item',key:id},
+                    item&&el('img',{src:item.image,alt:''}),
+                    el('div',null,el('strong',null,item?.name||id),el('span',null,quantity+' шт.')));
+                }))
+              : el('div',{className:'den-empty'},el('p',null,'Пока нет призов. Открой кейс или попробуй апгрейдер.')),
+            el('button',{type:'button',className:'den-primary',onClick:requestDelivery,disabled:busy||!Object.values(inventory).some(quantity=>quantity>0)},
+              busy?'Создаём заявку…':'Оформить бесплатную доставку'),
+            message && el('p',{role:message.error?'alert':'status',className:message.error?'den-error':'den-success'},message.text),
+            deliveryRequests.length>0 && el('div',{className:'den-delivery-history'},
+              el('h3',null,'Заявки на доставку'),
+              ...deliveryRequests.map(request=>el('article',{key:request.id},
+                el('strong',null,request.id+' · '+request.date),
+                el('span',null,request.status),
+                el('small',null,request.items.map(item=>item.name+' ×'+item.quantity).join(', ')))))),
           tab === 'profile' && el('form', {onSubmit: saveProfile, className: 'den-fields den-edit'},
             ...fields.map(([name, label, autocomplete]) => el('label', {key: name}, label,
               el('input', {name, defaultValue: user[name], autoComplete: autocomplete, required: name === 'name',

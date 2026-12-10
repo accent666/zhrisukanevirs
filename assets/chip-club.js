@@ -73,20 +73,17 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
       return ()=>window.removeEventListener('purchase-notice',listen);},[]);
     useEffect(()=>{if(isCartOpen)ref.current.showModal();else {ref.current.close();tell('');}},[isCartOpen]);
     const rows=products.filter(p=>chips[p.id]>0);
-    async function remove(id,all) {
-      try {await transact(record=>{
-        if(all || record.chips[id]<=1)delete record.chips[id];else if(record.chips[id])record.chips[id]--;
-      });tell('Товар удалён.');} catch(e){tell(e.message);}
+    async function remove(id) {
+      try {await transact(record=>{ delete record.chips[id]; });tell('Товар удалён из списка покупок.');} catch(e){tell(e.message);}
     }
     const close=()=>setIsCartOpen(false);
     return h('dialog',{ref,className:'one-cart','aria-label':'Корзина',onCancel:close,onClick:e=>{if(e.target===ref.current)close();}},
-      h('div',{className:'cart-shell'},h('header',null,h('h2',null,notice&&notice.startsWith('Покупка оформлена')?'Покупка оформлена':'Мои пачки'),h('button',{onClick:close,'aria-label':'Закрыть корзину'},'×')),
+      h('div',{className:'cart-shell'},h('header',null,h('h2',null,notice&&notice.startsWith('Покупка оформлена')?'Покупка оформлена':'Мои покупки'),h('button',{onClick:close,'aria-label':'Закрыть корзину'},'×')),
         h('div',{className:'cart-lines'},notice && h('p',{role:'status'},notice),
-          !rows.length && h('p',null,'Корзина пуста.'),
+          !rows.length && h('p',null,'Покупок пока нет.'),
           ...rows.map(p=>h('article',{key:p.id},h('img',{src:p.image,alt:''}),h('div',null,h('h3',null,p.name),
             h('small',null,chips[p.id]+' шт. · '+p.weight),h('div',{className:'cart-qty'},
-            h('button',{onClick:()=>remove(p.id,false),'aria-label':'Убрать одну пачку '+p.name},'−1'),
-            h('button',{onClick:()=>remove(p.id,true)},'Удалить')))))),
+            h('button',{onClick:()=>remove(p.id),className:'cart-remove'},'Удалить')))))),
         h('footer',null,user && h('strong',null,'Баланс · '+balance+' ₽'),h('button',{onClick:close},'Готово'))));
   }
 

@@ -148,7 +148,7 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
     const owned=products.filter(p=>(items[p.id]||0)>0);
     const targetOptions=source?products.filter(p=>p.id!==source.id&&p.price>source.price).sort((a,b)=>a.price-b.price): [];
     const multiplierIndex=[2,3,4,6].indexOf(multiplier);
-    const target=targetOptions.length?targetOptions[Math.min(targetOptions.length-1,Math.max(0,multiplierIndex)*2)]:null;
+    const target=targetOptions.length?targetOptions[Math.round((Math.max(0,multiplierIndex)/3)*(targetOptions.length-1))]:null;
     const caseItems=box.ids.map(id=>product(id)).filter(Boolean);
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -209,7 +209,7 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
       h('p',{className:'demo-balance'},'Демо-баланс: '+balance+' ₽'));
 
     const eligible=source?products.filter(p=>p.id!==source.id&&p.price>source.price).sort((a,b)=>a.price-b.price):[];
-    const prize=eligible.length?eligible[Math.min(eligible.length-1,Math.max(0,[2,3,4,6].indexOf(multiplier))*2)]:null;
+    const prize=eligible.length?eligible[Math.round((Math.max(0,[2,3,4,6].indexOf(multiplier))/3)*(eligible.length-1))]:null;
     const sectors=chance;
     const selectedAngle=wheel?.angle||0;
     return h('section',{className:'trade-panel'},

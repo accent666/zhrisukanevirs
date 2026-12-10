@@ -7,12 +7,12 @@ export const limitedChip = {
 
 const picture = name => new URL('../images/' + name + '.webp', import.meta.url).href;
 const cases = [
-  {name:'Классика чипсов', slug:'classic', price:169, ids:['cheese','cream','crab','tomato','salt','bacon']},
-  {name:'Острые перцы', slug:'fire', price:189, ids:['dragon','mushroom','mango','cheddar']},
-  {name:'Блогерские лимитки', slug:'underground', price:239, ids:['sus','lit','eclipse','petrik','kapusta','danik','lux','siphon','three-hairs']},
-  {name:'Бекон и BBQ', slug:'meat', price:169, ids:['troll','bacon']},
+  {name:'Классика чипсов', slug:'classic', price:139, ids:['cheese','cream','crab','tomato','salt','bacon']},
+  {name:'Острые перцы', slug:'fire', price:169, ids:['dragon','mushroom','mango','cheddar']},
+  {name:'Блогерские лимитки', slug:'underground', price:249, ids:['sus','lit','eclipse','petrik','kapusta','danik','lux','siphon','three-hairs']},
+  {name:'Бекон и BBQ', slug:'meat', price:159, ids:['troll','bacon']},
   {name:'Морские вкусы', slug:'sea', price:169, ids:['crab','kraken','shark','salt']},
-  {name:'Фрукты и васаби', slug:'orbit', price:189, ids:['alien','wasabi','mango']},
+  {name:'Фрукты и васаби', slug:'orbit', price:179, ids:['alien','wasabi','mango']},
   {name:'Сырное ассорти', slug:'cheese', price:169, ids:['cheese','cheddar','troll','shark']},
   {name:'Зелень и овощи', slug:'garden', price:169, ids:['tomato','cream','mushroom','wasabi']}
 
@@ -108,10 +108,9 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
 
   function Album({owner, view, box}) {
     const {inventory:items = {},transact,balance} = useAccount();
+    const [selectedPrizeId,setSelectedPrizeId]=useState('');
     const [sourceId,setSourceId]=useState('');
     const [targetId,setTargetId]=useState('');
-    const [chance,setChance]=useState(30);
-    const [multiplier,setMultiplier]=useState(3);
     const [busy,setBusy]=useState(false);
     const [notice,setNotice]=useState('');
     const [error,setError]=useState('');
@@ -119,97 +118,80 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
     const owned=products.filter(p=>(items[p.id]||0)>0);
     const source=products.find(p=>p.id===sourceId);
     const target=products.find(p=>p.id===targetId);
-    const eligible=source?products.filter(p=>p.id!==source.id&&p.price>source.price&&p.price<=source.price*multiplier):[];
     const caseItems=box.ids.map(id=>product(id)).filter(Boolean);
-
-    function weightedPick(pool) {
-      const weights=pool.map(item=>Math.max(1,280-item.price));
-      const total=weights.reduce((sum,value)=>sum+value,0);
-      let roll=Math.random()*total;
-      for(let i=0;i<pool.length;i++){roll-=weights[i];if(roll<=0)return pool[i];}
-      return pool[pool.length-1];
-    }
+    const selectedPrize=caseItems.find(item=>item.id===selectedPrizeId);
 
     async function openCase() {
-      if(busy||!caseItems.length)return;
+      if(busy||!selectedPrize)return;
       setBusy(true);setError('');setNotice('');setLastPrize(null);
-      const prize=weightedPick(caseItems);
       try {
         await transact(record=>{
           if((record.balance||0)<box.price)throw new Error('Недостаточно демо-баланса. Нужно '+box.price+' ₽, доступно '+(record.balance||0)+' ₽.');
           record.balance-=box.price;
           record.inventory ||= {};
-          record.inventory[prize.id]=(record.inventory[prize.id]||0)+1;
+          record.inventory[selectedPrize.id]=(record.inventory[selectedPrize.id]||0)+1;
         });
-        setLastPrize(prize);
-        setNotice('Выпала одна пачка: '+prize.name+'. Она добавлена в инвентарь.');
-      } catch(e){setError(e.message||'Не удалось открыть кейс.');}
+        setLastPrize(selectedPrize);
+        setNotice('Получена одна пачка: '+selectedPrize.name+'. Она добавлена в инвентарь.');
+      } catch(e){setError(e.message||'Не удалось оформить получение.');}
       finally{setBusy(false);}
     }
 
     async function upgrade() {
       if(busy||!source||!target||(items[source.id]||0)<1)return;
+      const extra=target.price-source.price;
       setBusy(true);setError('');setNotice('');setLastPrize(null);
-      const won=Math.random()*100<chance;
       try {
         await transact(record=>{
           if((record.inventory?.[source.id]||0)<1)throw new Error('В инвентаре больше нет выбранной пачки.');
+          if((record.balance||0)<extra)throw new Error('Не хватает демо-баланса для доплаты: '+extra+' ₽.');
           record.inventory[source.id]--;
           if(!record.inventory[source.id])delete record.inventory[source.id];
-          if(won){
-            record.inventory[target.id]=(record.inventory[target.id]||0)+1;
-          }
+          record.balance-=extra;
+          record.inventory[target.id]=(record.inventory[target.id]||0)+1;
         });
-        if(won){setLastPrize(target);setNotice('Успех! '+target.name+' добавлена в инвентарь.');}
-        else setNotice('Не повезло. Ставка списана, приз не выпал.');
-        setSourceId('');
-        setTargetId('');
+        setLastPrize(target);
+        setNotice('Обмен завершён: '+source.name+' → '+target.name+'. Доплата: '+extra+' ₽. Приз добавлен в инвентарь.');
+        setSourceId('');setTargetId('');
       } catch(e){setError(e.message||'Не удалось выполнить апгрейд.');}
       finally{setBusy(false);}
     }
 
     if(view==='cases')return h('section',{className:'case-detail-panel'},
-      h('p',{className:'case-intro'},'При открытии выпадает ровно одна пачка из списка ниже. Стоимость и редкость вкусов влияют на шансы. Приз сразу попадает в инвентарь.'),
-      h('div',{className:'case-detail-grid'},...caseItems.map(item=>{
-        const weight=Math.max(1,280-item.price);
-        const total=caseItems.reduce((sum,p)=>sum+Math.max(1,280-p.price),0);
-        const probability=(weight/total*100).toFixed(1).replace('.',',');
-        return h('article',{key:item.id},
+      h('p',{className:'case-intro'},'Выбери один конкретный вкус из кейса. Состав приза известен до оформления: случайных выпадений и скрытых шансов нет. Полученная пачка сразу попадёт в инвентарь.'),
+      h('div',{className:'case-detail-grid'},...caseItems.map(item=>
+        h('button',{type:'button',key:item.id,className:'case-prize-choice'+(selectedPrizeId===item.id?' is-selected':''), 'aria-pressed':selectedPrizeId===item.id,onClick:()=>setSelectedPrizeId(item.id),disabled:busy},
           h('img',{src:item.image,alt:item.name}),
           h('strong',null,item.name),
-          h('small',null,item.price+' ₽ · шанс '+probability+'%'));
-      })),
-      h('div',{className:'case-price-summary'},h('span',null,'Стоимость открытия'),h('strong',null,box.price+' ₽')),
-      h('p',{className:'demo-note'},'Используется только игровой демо-баланс. Это не покупка за реальные деньги.'),
-      h('button',{className:'club-action case-buy-button',disabled:busy,onClick:openCase},busy?'Открываем…':'Открыть · '+box.price+' ₽'),
-      lastPrize&&h('div',{className:'club-prize-result'},h('img',{src:lastPrize.image,alt:''}),h('div',null,h('strong',null,'Твой приз'),h('span',null,lastPrize.name))),
+          h('small',null,item.price+' ₽ · выбрать')))),
+      h('div',{className:'case-price-summary'},h('span',null,'Стоимость получения выбранной пачки'),h('strong',null,box.price+' ₽')),
+      h('p',{className:'demo-note'},'Используется только игровой демо-баланс. Реальные деньги не списываются.'),
+      h('button',{className:'club-action case-buy-button',disabled:busy||!selectedPrize,onClick:openCase},busy?'Оформляем…':'Получить выбранную пачку · '+box.price+' ₽'),
+      lastPrize&&h('div',{className:'club-prize-result'},h('img',{src:lastPrize.image,alt:''}),h('div',null,h('strong',null,'Добавлено в инвентарь'),h('span',null,lastPrize.name))),
       notice&&h('p',{role:'status',className:'club-result-text'},notice),
       error&&h('p',{role:'alert',className:'club-error'},error),
       h('p',{className:'demo-balance'},'Демо-баланс: '+balance+' ₽')
     );
 
+    const eligible=source?products.filter(p=>p.id!==source.id&&p.price>source.price):[];
+    const extra=source&&target?target.price-source.price:0;
     return h('section',{className:'trade-panel'},
-      h('p',{className:'case-intro'},'Поставь одну пачку из инвентаря и выбери более дорогой приз. При неудаче ставка сгорает, при успехе в инвентарь добавляется ровно одна пачка.'),
-      h('div',{className:'upgrade-columns'},
-        h('div',{className:'upgrade-column'},
-          h('h2',null,'Ставка'),
-          h('label',null,'Выбираешь из инвентаря',h('select',{value:sourceId,onChange:e=>{setSourceId(e.target.value);setTargetId('');},disabled:busy},
-            h('option',{value:''},'Выбери пачку'),...owned.map(p=>h('option',{key:p.id,value:p.id},p.name+' · '+p.price+' ₽ · '+items[p.id]+' шт.')))),
-          h('div',{className:'upgrade-options'},h('span',null,'Шанс выигрыша'),
-            ...[15,30,45].map(value=>h('button',{type:'button',key:value,className:chance===value?'is-selected':'', 'aria-pressed':chance===value,onClick:()=>setChance(value),disabled:busy},value+'%')))),
-        h('div',{className:'upgrade-column'},
-          h('h2',null,'Приз'),
-          h('label',null,'Выбираешь более дорогой вкус',h('select',{value:targetId,onChange:e=>setTargetId(e.target.value),disabled:busy||!source},
-            h('option',{value:''},source?'Выбери приз':'Сначала выбери ставку'),
-            ...eligible.map(p=>h('option',{key:p.id,value:p.id},p.name+' · '+p.price+' ₽')))),
-          h('div',{className:'upgrade-options'},h('span',null,'Множитель стоимости'),
-            ...[2,3,4,6].map(value=>h('button',{type:'button',key:value,className:multiplier===value?'is-selected':'','aria-pressed':multiplier===value,onClick:()=>{setMultiplier(value);setTargetId('');},disabled:busy},'×'+value)))),
-      ),
-      source&&h('p',{className:'upgrade-value'},'Ставка: '+source.price+' ₽ · предел приза: '+(source.price*multiplier)+' ₽ · шанс: '+chance+'%'),
-      !owned.length&&h('p',null,'В инвентаре пока нет пачек. Открой кейс, чтобы получить первую.'),
-      source&&!eligible.length&&h('p',null,'Нет вкусов дороже этой пачки в выбранном диапазоне. Самую дорогую пачку улучшить нельзя.'),
-      h('button',{className:'club-action trade-action',disabled:busy||!source||!target||!eligible.some(p=>p.id===target.id)||!items[source.id],onClick:upgrade},busy?'Крутим…':'Крутить'),
-      lastPrize&&h('div',{className:'club-prize-result'},h('img',{src:lastPrize.image,alt:''}),h('div',null,h('strong',null,'Выигрыш'),h('span',null,lastPrize.name))),
+      h('p',{className:'case-intro'},'Гарантированный обмен: отдай одну пачку из инвентаря, выбери более дорогой вкус и внеси разницу демо-балансом. Никаких случайных списаний и скрытых шансов.'),
+      h('div',{className:'trade-grid'},
+        h('label',null,'Отдаёшь',h('select',{value:sourceId,onChange:e=>{setSourceId(e.target.value);setTargetId('');},disabled:busy},
+          h('option',{value:''},'Выбери пачку из инвентаря'),
+          ...owned.map(p=>h('option',{key:p.id,value:p.id},p.name+' · '+p.price+' ₽ · '+items[p.id]+' шт.')))),
+        h('label',null,'Получаешь',h('select',{value:targetId,onChange:e=>setTargetId(e.target.value),disabled:busy||!source},
+          h('option',{value:''},source?'Выбери более дорогой вкус':'Сначала выбери пачку'),
+          ...eligible.map(p=>h('option',{key:p.id,value:p.id},p.name+' · '+p.price+' ₽'))))),
+      source&&target&&h('div',{className:'trade-calculation'},
+        h('div',null,h('span',null,'Стоимость ставки'),h('strong',null,source.price+' ₽')),
+        h('div',null,h('span',null,'Стоимость приза'),h('strong',null,target.price+' ₽')),
+        h('div',null,h('span',null,'Доплата'),h('strong',null,extra+' ₽'))),
+      !owned.length&&h('p',null,'В инвентаре пока нет пачек. Выбери вкус в кейсе, чтобы добавить первую.'),
+      source&&!eligible.length&&h('p',null,'Для выбранной пачки нет более дорогого вкуса. Самую дорогую пачку улучшить нельзя.'),
+      h('button',{className:'club-action trade-action',disabled:busy||!source||!target||!eligible.some(p=>p.id===target.id)||balance<extra,onClick:upgrade},busy?'Обмениваем…':'Обменять гарантированно'),
+      lastPrize&&h('div',{className:'club-prize-result'},h('img',{src:lastPrize.image,alt:''}),h('div',null,h('strong',null,'Получено'),h('span',null,lastPrize.name))),
       notice&&h('p',{role:'status',className:'club-result-text'},notice),
       error&&h('p',{role:'alert',className:'club-error'},error),
       h('p',{className:'demo-balance'},'Демо-баланс: '+balance+' ₽')

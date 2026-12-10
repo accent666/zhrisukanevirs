@@ -7,14 +7,14 @@ export const limitedChip = {
 
 const picture = name => new URL('../images/' + name + '.webp', import.meta.url).href;
 const cases = [
-  {name:'Классика чипсов', slug:'classic', ids:['cheese','cream','crab','tomato','salt','bacon']},
-  {name:'Острые перцы', slug:'fire', ids:['dragon','mushroom','mango','cheddar']},
-  {name:'Блогерские лимитки', slug:'underground', ids:['sus','lit','eclipse']},
-  {name:'Бекон и BBQ', slug:'meat', ids:['troll','bacon']},
-  {name:'Морские вкусы', slug:'sea', ids:['crab','kraken','shark','salt']},
-  {name:'Фрукты и васаби', slug:'orbit', ids:['alien','wasabi','mango']},
-  {name:'Сырное ассорти', slug:'cheese', ids:['cheese','cheddar','troll','shark']},
-  {name:'Зелень и овощи', slug:'garden', ids:['tomato','cream','mushroom','wasabi']}
+  {name:'Классика чипсов', slug:'classic', price:99, ids:['cheese','cream','crab','tomato','salt','bacon']},
+  {name:'Острые перцы', slug:'fire', price:149, ids:['dragon','mushroom','mango','cheddar']},
+  {name:'Блогерские лимитки', slug:'underground', price:249, ids:['sus','lit','eclipse','petrik','kapusta','danik','lux','siphon','three-hairs']},
+  {name:'Бекон и BBQ', slug:'meat', price:129, ids:['troll','bacon']},
+  {name:'Морские вкусы', slug:'sea', price:179, ids:['crab','kraken','shark','salt']},
+  {name:'Фрукты и васаби', slug:'orbit', price:159, ids:['alien','wasabi','mango']},
+  {name:'Сырное ассорти', slug:'cheese', price:119, ids:['cheese','cheddar','troll','shark']},
+  {name:'Зелень и овощи', slug:'garden', price:139, ids:['tomato','cream','mushroom','wasabi']}
 
 ];
 const rarityLevels = {
@@ -43,7 +43,7 @@ function offersFor(stake, products) {
 }
 const percent = value => value.toLocaleString('ru-RU') + '%';
 const empty = () => ({crumbs: 0, chips: {}});
-const tiers = {2:[70,30],3:[55,30,15],4:[45,30,17,8],6:[33,25,18,12,8,4]};
+const tiers = {2:[70,30],3:[55,30,15],4:[45,30,17,8],6:[33,25,18,12,8,4],9:[25,18,14,12,10,8,6,4,3]};
 function dropFrom(box) {
   let roll=random()*100;
   const chances=tiers[box.ids.length];
@@ -140,7 +140,7 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
       view==='cases' && !selectedCase ? h('div',{className:'crate-grid case-gallery',id:'cases'},...cases.map(item=>
         h(Link,{key:item.slug,to:'/club/?case='+item.slug+'#cases',style:{'--accent':product(item.ids[0]).color}},
           h('div',{className:'crate-stack'},...item.ids.slice(0,3).map(id=>h('img',{key:id,src:product(id).image,alt:''}))),
-          h('strong',null,item.name),h('small',null,'Вкусов: '+item.ids.length)))):
+          h('strong',null,item.name),h('small',null,'Вкусов: '+item.ids.length+' · '+item.price+' ₽')))):
       restoring ? h('p',null,'Загрузка…') : !user ? h('button',{className:'club-action',onClick:()=>setIsAuthOpen(true)},'Войти или зарегистрироваться') : h(Album,{key:owner+view+(selectedCase?.slug||''),owner,view,box:selectedCase||cases[0]})));
 
   }
@@ -196,8 +196,9 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
       const strip = Array.from({length:winnerSlot + 9}, () => dropFrom(box));
       strip[winnerSlot] = id;
       mutate(next => {
+        if ((next.balance || 0) < box.price) throw new Error('Недостаточно средств. Кейс стоит '+box.price+' ₽.');
+        next.balance -= box.price;
         next.chips[id] = (next.chips[id] || 0) + 1;
-
       }, (key, duration) => setReel({key, duration, strip}), () => ({id, text:'Из кейса «' + box.name + '» · +1 пачка в корзине.'}));
     }
 
@@ -246,7 +247,7 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
                 ...(reel?.strip || [...box.ids,...box.ids]).map((id,index) =>
                   h('div', {key:index, className:'drop-slot', 'data-chip':id,
                     style:{'--glow':product(id).color}}, h('img', {src:product(id).image, alt:''}))))),
-            h('button',{className:'club-action case-spin',disabled:busy,onClick:openCase},busy?'Прокрутка…':'Крутить'),
+            h('button',{className:'club-action case-spin',disabled:busy,onClick:openCase},busy?'Прокрутка…':'Открыть · '+box.price+' ₽'),
             view==='cases' && reward,
             h('ul',{className:'drop-odds','aria-label':'Шансы выпадения'},...box.ids.map((id,i)=>
               h('li',{key:id},h('img',{src:product(id).image,alt:''}),h('span',null,product(id).name),h('strong',null,tiers[box.ids.length][i]+'%')))))),

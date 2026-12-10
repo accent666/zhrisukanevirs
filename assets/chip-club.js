@@ -192,8 +192,6 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
           if(!record.chips[source.id])delete record.chips[source.id];
           record.chips[target.id]=(record.chips[target.id]||0)+1;
           record.balance=(record.balance||0)+refund;
-          record.orders.unshift({id:crypto.randomUUID(),date:new Date().toLocaleDateString('ru-RU'),status:'Обмен коллекции',
-            total:0,items:[{name:source.name,quantity:-count,price:source.price},{name:target.name,quantity:1,price:target.price}]});
         });
         setNotice('Обмен завершён: '+count+' × '+source.name+' → 1 × '+target.name+'. Остаток стоимости возвращён на демо-баланс: '+refund+' ₽.');
         setSourceId('');setTargetId('');setQuantity(1);

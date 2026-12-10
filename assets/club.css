@@ -163,3 +163,10 @@
   .cart-lines img{width:3.5rem;height:4.5rem}
   .cart-qty{justify-content:flex-start}
 }
+
+
+.case-prize-choice{display:grid;gap:.45rem;width:100%;padding:.65rem;border:1px solid #45364d;border-radius:.9rem;background:#100d14;color:#fff;text-align:left;cursor:pointer;font:inherit}
+.case-prize-choice img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:.5rem}
+.case-prize-choice strong{font-size:.9rem;line-height:1.25}
+.case-prize-choice small{color:#d5c9dd;font-weight:700}
+.case-prize-choice.is-selected{border-color:#cfff00;box-shadow:0 0 0 2px #cfff0033;background:#1b2010}

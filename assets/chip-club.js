@@ -20,7 +20,7 @@ const empty = () => ({crumbs: 0, chips: {}});
 export function createClub(React, products, useAccount, useCart, useLocation, Link) {
   const h = React.createElement;
   const {useState, useEffect, useRef} = React;
-  const money = amount => h('span',{className:'site-money'},h('span',{className:'site-coin','aria-hidden':true},'Ж'),String(amount));
+  const money = amount => h('span',{className:'site-money'},h('span',{className:'site-coin','aria-hidden':true},'✦'),h('span',{className:'site-amount'},String(amount)));
   const product = id => products.find(item => item.id === id);
 
   function Customers() {
@@ -41,26 +41,28 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
 
   function useBuy() {
     const {user, setIsAuthOpen, transact} = useAccount();
-    const {setIsCartOpen} = useCart();
     return async (item,count=1) => {
       if (!user) { setIsAuthOpen(true); return; }
       let notice;
       try {
         await transact(record => {
-          const price = product(item.id).price;
+          const details = product(item.id);
+          if (!details) throw new Error('Товар не найден.');
+          const price = details.price;
           if (!Number.isSafeInteger(count) || count < 1 || count > 99) throw new Error('Проверь количество.');
           const total = price * count;
           if (record.balance < total) throw new Error('Недостаточно средств. Нужно '+total+' ₽, на балансе '+record.balance+' ₽.');
           record.balance -= total;
-          record.chips[item.id] = (record.chips[item.id] || 0) + count;
-          record.orders.unshift({id:crypto.randomUUID(),date:new Date().toLocaleDateString('ru-RU'),status:'Куплено',
-            total,items:[{name:item.name,quantity:count,price}]});
-          record.teeth += Math.floor(total / 100);
+          record.inventory ||= {};
+          record.inventory[item.id] = (record.inventory[item.id] || 0) + count;
+          record.orders ||= [];
+          record.orders.unshift({id:crypto.randomUUID(),date:new Date().toLocaleDateString('ru-RU'),status:'Куплено · в инвентаре',
+            total,items:[{name:details.name,quantity:count,price}]});
+          record.teeth = (record.teeth || 0) + Math.floor(total / 100);
         });
-        notice = 'Покупка оформлена: '+item.name+' ×'+count+'. Списано '+(item.price*count)+' ₽ демо-баланса.';
+        notice = 'Куплено: '+item.name+' ×'+count+'. Товар добавлен в инвентарь.';
       } catch (error) { notice=error.message; }
       window.dispatchEvent(new CustomEvent('purchase-notice',{detail:notice}));
-      setIsCartOpen(true);
     };
   }
 

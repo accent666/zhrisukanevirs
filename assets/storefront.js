@@ -9,6 +9,7 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
   const h=React.createElement;
   const {useState,useEffect}=React;
   const byId=id=>products.find(p=>p.id===id);
+  const money=amount=>h('span',{className:'site-money'},h('span',{className:'site-coin','aria-hidden':true},'Ж'),String(amount));
   const link=(to,label,cls)=>h(Link,{to,className:cls},label);
   const games=[['/club/#cases','Кейсы'],['/club/#upgrade','Апгрейдер']];
   function Header() {
@@ -34,7 +35,7 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
       h('nav',{'aria-label':'Основная навигация'},...[['/catalog','Вкусы'],...games].map(([to,label])=>h(Link,{key:to,to,'aria-current':(pathname.replace(/\/$/,'')+hash)===(to.replace('/#','#'))?'page':undefined},
         h('span',{className:'mobile-nav-icon','aria-hidden':true},h(({Вкусы:icons.flavors,Кейсы:icons.cases,Апгрейдер:icons.up,Профиль:icons.user})[label])),label))),
       h('div',{className:'head-tools'},
-        user && h(Link,{to:'/profile/#donate',className:'balance-pill','aria-label':'Баланс '+balance+' ₽. Донат'},h('span',{'aria-hidden':true},'₽'),balance+' ₽'),
+        user && h(Link,{to:'/profile/#donate',className:'balance-pill','aria-label':'Баланс '+balance+' ₽. Донат'},money(balance)),
         h('button',{type:'button',onClick:()=>setIsCartOpen(true),'aria-label':'Корзина'},h(icons.cart),totalItems>0&&h('b',null,totalItems)),
         user?h(Link,{to:'/profile','aria-label':'Личный кабинет'},h(icons.user)):
           h('button',{type:'button',onClick:()=>setIsAuthOpen(true),'aria-label':'Войти или зарегистрироваться'},h(icons.user)))));
@@ -69,14 +70,14 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
         h('div',{className:'product-details'},
           h('small',null,creators[item.id]?'Фан-серия / '+creators[item.id]:item.category),
           h('h1',null,item.name),h('p',null,item.description),
-          h('p',null,item.weight+' · '+item.price+' ₽ за пачку'),
+          h('p',null,item.weight+' · ',money(item.price),' за пачку'),
           h('form',{onSubmit:event=>{event.preventDefault();if(valid)addToCart(item,quantity);}},
             h('label',{htmlFor:'pack-quantity'},'Количество пачек'),
             h('div',{className:'quantity-stepper'},
               h('button',{type:'button','aria-label':'Уменьшить количество',disabled:quantity<=1,onClick:()=>setValue(String(valid?quantity-1:1))},'−'),
               h('input',{id:'pack-quantity',type:'number',inputMode:'numeric',min:1,max:99,step:1,required:true,value,onChange:e=>setValue(e.target.value)}),
               h('button',{type:'button','aria-label':'Увеличить количество',disabled:quantity>=99,onClick:()=>setValue(String(valid?quantity+1:1))},'+')),
-            h('button',{type:'submit',className:'acid-button',disabled:!valid},valid?'Купить · '+(item.price*quantity)+' ₽':'Купить')))));
+            h('button',{type:'submit',className:'acid-button',disabled:!valid},valid?h(React.Fragment,null,'Купить · ',money(item.price*quantity)):'Купить')))));
   }
   function Catalog(){
     const location=useLocation();
@@ -110,7 +111,7 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
       h('div',{className:'pack-grid'},...visible.map(p=>h('article',{key:p.id,className:'den-catalog-card pack-card',style:{'--ink':p.color}},
         h('img',{src:p.image,alt:p.name,loading:'lazy',decoding:'async',width:480,height:640}),
         h('div',{className:'pack-body'},h('small',null,creators[p.id]?'Фан-серия / '+creators[p.id]:p.category+' / '+p.weight),h('h3',null,h(Link,{to:productUrl(p.id),className:'pack-detail-link'},p.name)),
-          h('p',null,p.description),h('div',{className:'pack-buy'},h('strong',null,p.price+' ₽'),h('button',{onClick:()=>addToCart(p)},'Купить')))))));
+          h('p',null,p.description),h('div',{className:'pack-buy'},h('strong',null,money(p.price)),h('button',{onClick:()=>addToCart(p)},'Купить')))))));
   }
   function WholesaleBlock(){
     return h('section',{id:'wholesale',className:'wholesale-block store-width'},

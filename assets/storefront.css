@@ -278,3 +278,23 @@ body{background:#0c0a0e}
 .purchase-toast{position:fixed;z-index:80;top:calc(var(--head) + .65rem);right:clamp(.75rem,3vw,2rem);display:flex;align-items:center;gap:.8rem;width:min(28rem,calc(100vw - 1.5rem));padding:.85rem 1rem;border:1px solid #6d8d36;border-radius:.9rem;background:linear-gradient(135deg,#1d2814,#17131d);color:#f4ffd8;box-shadow:0 12px 38px #0009;font-size:.9rem;font-weight:750}
 .purchase-toast span{flex:1;min-width:0}
 .purchase-toast button{width:2rem;height:2rem;border:1px solid #53633a;border-radius:.55rem;background:#28351b;color:#efffc4;font-size:1.25rem}
+
+
+/* Currency: restore the ruble mark as clean typography, not a coin */
+.head-tools a.balance-pill span.site-coin,
+.site-money .site-coin{
+  display:inline!important;
+  width:auto!important;height:auto!important;min-width:0!important;
+  padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;
+  clip-path:none!important;box-shadow:none!important;
+  background:none!important;
+  color:inherit!important;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:1.04em!important;
+  font-weight:900!important;
+  line-height:1!important;
+  letter-spacing:-.06em;
+}
+.head-tools a.balance-pill .site-coin{color:#d9ff72!important}
+.site-money .site-coin{color:var(--acid)!important}

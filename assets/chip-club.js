@@ -125,7 +125,7 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
         h(Link,{key:item.slug,to:'/club/?case='+item.slug+'#cases',style:{'--accent':product(item.ids[0]).color}},
           h('div',{className:'crate-stack'},...item.ids.slice(0,4).map(id=>h('img',{key:id,src:product(id).image,alt:''}))),
           h('strong',null,item.name),
-          h('small',null,'Цена открытия · '+item.price+' ₽'),
+          h('small',null,h('span',{className:'club-coin'},'Ж'),' '+item.price+' ₽'),
           h('span',{className:'case-open'},'Открыть кейс →')))):
       restoring ? h('p',null,'Загрузка…') : !user ? h('button',{className:'club-action',onClick:()=>setIsAuthOpen(true)},'Войти или зарегистрироваться') :
         h(Album,{key:owner+view+(selectedCase?.slug||''),owner,view,box:selectedCase||cases[0]})));
@@ -182,9 +182,9 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
       const won=Math.random()*100<chance;
       const sector=chance*3.6;
       const roll=won?Math.random()*sector:sector+Math.random()*(360-sector);
-      const key=round+1;setRound(key);setWheel({key,angle:1440+roll,duration:reduced?0:2600});
+      const key=round+1;setRound(key);setWheel({key,angle:1440+roll,duration:2600});
       try {
-        if(!reduced)await delay(2650);
+        await delay(2650);
         await transact(record=>{
           if((record.inventory?.[source.id]||0)<1)throw new Error('В инвентаре больше нет выбранной пачки.');
           record.inventory[source.id]--;

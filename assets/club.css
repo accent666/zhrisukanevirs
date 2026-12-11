@@ -228,3 +228,14 @@
 .cart-lines article>div{min-width:0}
 .cart-shell footer .cart-checkout{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:3.25rem;font-size:1rem;box-shadow:0 7px 22px #b5e50022}
 .cart-shell footer .cart-checkout:disabled{opacity:.5}
+
+
+/* Ruble sign is typographic; remove all coin/badge geometry */
+.site-money .site-coin{
+  display:inline!important;width:auto!important;height:auto!important;
+  min-width:0!important;padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;clip-path:none!important;
+  background:none!important;box-shadow:none!important;
+  color:var(--acid)!important;font-size:1.04em!important;
+  font-weight:900!important;line-height:1!important;letter-spacing:-.06em;
+}

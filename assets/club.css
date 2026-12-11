@@ -213,3 +213,18 @@
 .cart-qty{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
 .cart-qty .cart-buy{min-height:2.55rem;padding:.55rem .85rem;border:1px solid #cfff00;border-radius:.7rem;background:#cfff00;color:#17121a;font-weight:900;cursor:pointer}
 .cart-qty .cart-buy:disabled,.cart-qty .cart-remove:disabled{opacity:.55;cursor:wait}
+
+
+/* Updated currency mark and clean cart actions */
+.site-money{display:inline-flex;align-items:center;gap:.42rem;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:850}
+.site-coin{display:inline-grid;place-items:center;flex:none;width:1.25em;height:1.25em;clip-path:polygon(50% 0,94% 24%,94% 76%,50% 100%,6% 76%,6% 24%);background:linear-gradient(145deg,#e5ff78,#a7dc00 58%,#719900);color:#182006;font-size:.82em;font-weight:1000;line-height:1}
+.site-amount{font-variant-numeric:tabular-nums}
+.cart-qty{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-content:stretch;gap:.55rem;width:100%;margin-top:.7rem}
+.cart-qty .cart-buy{grid-column:1;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.65rem;padding:.65rem .95rem;border:1px solid #d5f64d;border-radius:.72rem;background:linear-gradient(135deg,#d9ff55,#b4e500);color:#171b08;font-size:.9rem;font-weight:950;line-height:1.15;box-shadow:0 5px 16px #b5e50020}
+.cart-qty .cart-remove{grid-column:2;min-width:5.7rem;min-height:2.65rem;padding:.6rem .8rem;border:1px solid #5c4a66;border-radius:.72rem;background:#251c2c;color:#eee5f2;font-size:.86rem;font-weight:800}
+.cart-qty .cart-buy:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
+.cart-qty .cart-remove:hover:not(:disabled){border-color:#e48a9c;color:#ffc2cb}
+.cart-qty button{width:auto}
+.cart-lines article>div{min-width:0}
+.cart-shell footer .cart-checkout{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:3.25rem;font-size:1rem;box-shadow:0 7px 22px #b5e50022}
+.cart-shell footer .cart-checkout:disabled{opacity:.5}

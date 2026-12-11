@@ -17,7 +17,13 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
     useEffect(()=>{if(pathname.startsWith("/club"))window.scrollTo({top:0,behavior:"instant"});},[pathname,search,hash]);
     const {setIsCartOpen}=useCart();
     const {user,setIsAuthOpen,chips,balance}=useUser();
+    const [purchaseNotice,setPurchaseNotice]=useState('');
     const totalItems=Object.values(chips).reduce((sum,count)=>sum+count,0);
+    useEffect(()=>{
+      const listen=event=>setPurchaseNotice(event.detail||'');
+      window.addEventListener('purchase-notice',listen);
+      return ()=>window.removeEventListener('purchase-notice',listen);
+    },[]);
     useEffect(()=>{
       if (pathname.startsWith("/club"))return;
       if (!hash) {window.scrollTo({top:0,behavior:'instant'});return;}
@@ -38,7 +44,9 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
         user && h(Link,{to:'/profile/#donate',className:'balance-pill','aria-label':'Баланс '+balance+' ₽. Донат'},money(balance)),
         h('button',{type:'button',onClick:()=>setIsCartOpen(true),'aria-label':'Корзина'},h(icons.cart),totalItems>0&&h('b',null,totalItems)),
         user?h(Link,{to:'/profile','aria-label':'Личный кабинет'},h(icons.user)):
-          h('button',{type:'button',onClick:()=>setIsAuthOpen(true),'aria-label':'Войти или зарегистрироваться'},h(icons.user)))));
+          h('button',{type:'button',onClick:()=>setIsAuthOpen(true),'aria-label':'Войти или зарегистрироваться'},h(icons.user)))),
+      purchaseNotice&&h('div',{className:'purchase-toast',role:'status'},h('span',null,purchaseNotice),
+        h('button',{type:'button','aria-label':'Закрыть уведомление',onClick:()=>setPurchaseNotice('')},'×')));
   }
   function Hero(){
     return h('section',{className:'store-hero'},h('div',{className:'hero-copy'},

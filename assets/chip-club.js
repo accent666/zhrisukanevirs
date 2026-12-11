@@ -7,15 +7,14 @@ export const limitedChip = {
 
 const picture = name => new URL('../images/' + name + '.webp', import.meta.url).href;
 const cases = [
-  {name:'Классика чипсов', slug:'classic', price:139, ids:['cheese','cream','crab','tomato','salt','bacon']},
-  {name:'Острые перцы', slug:'fire', price:169, ids:['dragon','mushroom','mango','cheddar']},
-  {name:'Блогерские лимитки', slug:'underground', price:249, ids:['sus','lit','eclipse','petrik','kapusta','danik','lux','siphon','three-hairs']},
-  {name:'Бекон и BBQ', slug:'meat', price:159, ids:['troll','bacon']},
-  {name:'Морские вкусы', slug:'sea', price:169, ids:['crab','kraken','shark','salt']},
-  {name:'Фрукты и васаби', slug:'orbit', price:179, ids:['alien','wasabi','mango']},
-  {name:'Сырное ассорти', slug:'cheese', price:169, ids:['cheese','cheddar','troll','shark']},
-  {name:'Зелень и овощи', slug:'garden', price:169, ids:['tomato','cream','mushroom','wasabi']}
-
+  {name:'Классика чипсов', slug:'classic', price:146, ids:['cheese','cream','crab','tomato','salt','bacon'], odds:[10,25,18,12,30,5]},
+  {name:'Острые перцы', slug:'fire', price:164, ids:['dragon','mushroom','mango','cheddar'], odds:[40,30,20,10]},
+  {name:'Блогерские лимитки', slug:'underground', price:230, ids:['sus','lit','eclipse','petrik','kapusta','danik','lux','siphon','three-hairs'], odds:[15,3,7,18,18,18,2,9,10]},
+  {name:'Бекон и BBQ', slug:'meat', price:179, ids:['troll','bacon'], odds:[70,30]},
+  {name:'Морские вкусы', slug:'sea', price:139, ids:['crab','kraken','shark','salt'], odds:[30,20,10,40]},
+  {name:'Фрукты и васаби', slug:'orbit', price:166, ids:['alien','wasabi','mango'], odds:[40,30,30]},
+  {name:'Сырное ассорти', slug:'cheese', price:174, ids:['cheese','cheddar','troll','shark'], odds:[30,15,35,20]},
+  {name:'Зелень и овощи', slug:'garden', price:144, ids:['tomato','cream','mushroom','wasabi'], odds:[20,40,25,15]}
 ];
 const empty = () => ({crumbs: 0, chips: {}});
 export function createClub(React, products, useAccount, useCart, useLocation, Link) {
@@ -151,19 +150,21 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
     const multiplierIndex=[2,3,4,6].indexOf(multiplier);
     const target=targetOptions.length?targetOptions[Math.round((Math.max(0,multiplierIndex)/3)*(targetOptions.length-1))]:null;
     const caseItems=box.ids.map(id=>product(id)).filter(Boolean);
-    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
     async function openCase() {
       if(busy||!caseItems.length)return;
       setBusy(true);setError('');setNotice('');setLastPrize(null);setWinner(null);
-      const prize=caseItems[Math.floor(Math.random()*caseItems.length)];
+      const roll=Math.random()*100;
+      let edge=0, prizeIndex=box.odds.findIndex(weight=>{edge+=weight;return roll<edge;});
+      if(prizeIndex<0)prizeIndex=box.odds.length-1;
+      const prize=caseItems[prizeIndex];
       const center=24;
       const strip=Array.from({length:33},()=>caseItems[Math.floor(Math.random()*caseItems.length)]);
       strip[center]=prize.id;
-      const key=round+1;setRound(key);setReel({key,strip,duration:reduced?0:2600});
+      const key=round+1;setRound(key);setReel({key,strip,duration:2600});
       try {
-        if(!reduced)await delay(2650);
+        await delay(2650);
         await transact(record=>{
           if((record.balance||0)<box.price)throw new Error('Не хватает баланса для открытия кейса. Нужно '+box.price+' ₽, доступно '+(record.balance||0)+' ₽.');
           record.balance-=box.price;
@@ -203,8 +204,8 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
         ...(reel?.strip||[...caseItems.map(p=>p.id),...caseItems.map(p=>p.id),...caseItems.map(p=>p.id)]).map((id,i)=>
           h('div',{key:i,className:'drop-slot','data-chip':id,style:{'--glow':product(id).color}},h('img',{src:product(id).image,alt:''}))))),
       h('div',{className:'case-detail-grid'},...caseItems.map(item=>
-        h('article',{key:item.id},h('img',{src:item.image,alt:item.name}),h('strong',null,item.name),h('small',null,'Стоимость вкуса · '+item.price+' ₽')))),
-      h('div',{className:'case-price-summary'},h('span',null,'Цена открытия'),h('strong',null,box.price+' ₽')),
+        h('article',{key:item.id},h('img',{src:item.image,alt:item.name}),h('strong',null,item.name),h('small',null,'Стоимость вкуса · '+item.price+' ₽'),h('span',{className:'case-odds'},'Шанс · '+box.odds[box.ids.indexOf(item.id)]+'%')))),
+      h('div',{className:'case-price-summary'},h('span',null,'Цена открытия'),h('strong',null,h('span',{className:'club-coin'},'Ж'), ' '+box.price+' ₽')),
       h('button',{className:'club-action case-buy-button',disabled:busy||balance<box.price,onClick:openCase},busy?'Крутим рулетку…':'Открыть кейс · '+box.price+' ₽'),
       lastPrize&&h('div',{className:'club-prize-result'},h('img',{src:lastPrize.image,alt:''}),h('div',null,h('strong',null,'Приз в инвентаре'),h('span',null,lastPrize.name))),
       notice&&h('p',{role:'status',className:'club-result-text'},notice),error&&h('p',{role:'alert',className:'club-error'},error),

@@ -73,8 +73,12 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
     const [busy,setBusy]=useState(false);
     const [busyItem,setBusyItem]=useState('');
     const ref=useRef(null);
-    useEffect(()=>{const listen=e=>tell(e.detail);window.addEventListener('purchase-notice',listen);
-      return ()=>window.removeEventListener('purchase-notice',listen);},[]);
+    useEffect(()=>{
+      if(!isCartOpen)return;
+      const listen=e=>tell(e.detail);
+      window.addEventListener('purchase-notice',listen);
+      return ()=>window.removeEventListener('purchase-notice',listen);
+    },[isCartOpen]);
     useEffect(()=>{if(isCartOpen)ref.current.showModal();else {ref.current.close();tell('');}},[isCartOpen]);
     const rows=products.filter(p=>chips[p.id]>0);
     const total=rows.reduce((sum,p)=>sum+p.price*(chips[p.id]||0),0);

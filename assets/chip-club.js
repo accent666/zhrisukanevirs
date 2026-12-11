@@ -20,7 +20,7 @@ const empty = () => ({crumbs: 0, chips: {}});
 export function createClub(React, products, useAccount, useCart, useLocation, Link) {
   const h = React.createElement;
   const {useState, useEffect, useRef} = React;
-  const money = amount => h('span',{className:'site-money'},h('span',{className:'site-coin','aria-hidden':true},'✦'),h('span',{className:'site-amount'},String(amount)));
+  const money = amount => h('span',{className:'site-money'},h('span',{className:'site-coin','aria-hidden':true},'₽'),h('span',{className:'site-amount'},String(amount)));
   const product = id => products.find(item => item.id === id);
 
   function Customers() {

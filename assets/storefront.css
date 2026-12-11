@@ -273,3 +273,8 @@ body{background:#0c0a0e}
 .head-tools a.balance-pill .site-coin{width:1.2em;height:1.2em}
 .head-tools a.balance-pill .site-amount{letter-spacing:.015em}
 @media(max-width:720px){.product-actions{width:100%}.product-actions button{flex:1}.pack-actions{width:100%}.pack-actions button{flex:1}}
+
+
+.purchase-toast{position:fixed;z-index:80;top:calc(var(--head) + .65rem);right:clamp(.75rem,3vw,2rem);display:flex;align-items:center;gap:.8rem;width:min(28rem,calc(100vw - 1.5rem));padding:.85rem 1rem;border:1px solid #6d8d36;border-radius:.9rem;background:linear-gradient(135deg,#1d2814,#17131d);color:#f4ffd8;box-shadow:0 12px 38px #0009;font-size:.9rem;font-weight:750}
+.purchase-toast span{flex:1;min-width:0}
+.purchase-toast button{width:2rem;height:2rem;border:1px solid #53633a;border-radius:.55rem;background:#28351b;color:#efffc4;font-size:1.25rem}

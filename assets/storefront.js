@@ -9,7 +9,7 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
   const h=React.createElement;
   const {useState,useEffect}=React;
   const byId=id=>products.find(p=>p.id===id);
-  const money=amount=>h('span',{className:'site-money'},h('span',{className:'site-coin','aria-hidden':true},'✦'),h('span',{className:'site-amount'},String(amount)));
+  const money=amount=>h('span',{className:'site-money'},h('span',{className:'site-coin','aria-hidden':true},'₽'),h('span',{className:'site-amount'},String(amount)));
   const link=(to,label,cls)=>h(Link,{to,className:cls},label);
   const games=[['/club/#cases','Кейсы'],['/club/#upgrade','Апгрейдер']];
   function Header() {

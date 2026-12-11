@@ -9,7 +9,7 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
   const h=React.createElement;
   const {useState,useEffect}=React;
   const byId=id=>products.find(p=>p.id===id);
-  const money=amount=>h('span',{className:'site-money'},h('span',{className:'site-coin','aria-hidden':true},'Ж'),String(amount));
+  const money=amount=>h('span',{className:'site-money'},h('span',{className:'site-coin','aria-hidden':true},'✦'),h('span',{className:'site-amount'},String(amount)));
   const link=(to,label,cls)=>h(Link,{to,className:cls},label);
   const games=[['/club/#cases','Кейсы'],['/club/#upgrade','Апгрейдер']];
   function Header() {
@@ -58,8 +58,17 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
         h('span',null,'Фанатская серия')));
   }
   function Product({item, back}) {
-    const addToCart=useBuy();
+    const buyNow=useBuy();
+    const {user,setIsAuthOpen,transact}=useUser();
     const [value,setValue]=useState('1');
+    const [notice,setNotice]=useState('');
+    async function addToCart() {
+      if(!user){setIsAuthOpen(true);return;}
+      try {
+        await transact(record=>{record.chips ||= {};record.chips[item.id]=(record.chips[item.id]||0)+quantity;});
+        setNotice('Добавлено в корзину: '+item.name+' ×'+quantity+'.');
+      } catch(error) {setNotice(error.message||'Не удалось добавить товар.');}
+    }
     const quantity=Number(value);
     const valid=Number.isInteger(quantity) && quantity>=1 && quantity<=99;
     useEffect(()=>{window.scrollTo({top:0,behavior:'instant'});},[item.id]);
@@ -71,13 +80,16 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
           h('small',null,creators[item.id]?'Фан-серия / '+creators[item.id]:item.category),
           h('h1',null,item.name),h('p',null,item.description),
           h('p',null,item.weight+' · ',money(item.price),' за пачку'),
-          h('form',{onSubmit:event=>{event.preventDefault();if(valid)addToCart(item,quantity);}},
+          h('div',{className:'product-purchase'},
             h('label',{htmlFor:'pack-quantity'},'Количество пачек'),
             h('div',{className:'quantity-stepper'},
               h('button',{type:'button','aria-label':'Уменьшить количество',disabled:quantity<=1,onClick:()=>setValue(String(valid?quantity-1:1))},'−'),
               h('input',{id:'pack-quantity',type:'number',inputMode:'numeric',min:1,max:99,step:1,required:true,value,onChange:e=>setValue(e.target.value)}),
               h('button',{type:'button','aria-label':'Увеличить количество',disabled:quantity>=99,onClick:()=>setValue(String(valid?quantity+1:1))},'+')),
-            h('button',{type:'submit',className:'acid-button',disabled:!valid},valid?h(React.Fragment,null,'Купить · ',money(item.price*quantity)):'Купить')))));
+            h('div',{className:'product-actions'},
+              h('button',{type:'button',className:'outline-button',onClick:addToCart,disabled:!valid},'В корзину'),
+              h('button',{type:'button',className:'acid-button',onClick:()=>valid&&buyNow(item,quantity),disabled:!valid},valid?h(React.Fragment,null,'Купить сразу · ',money(item.price*quantity)):'Купить сразу')),
+            notice&&h('p',{className:'cart-notice',role:'status'},notice)))));
   }
   function Catalog(){
     const location=useLocation();
@@ -92,7 +104,16 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
       else if (id!=='all') params.set('taste',id);
       navigate({pathname:location.pathname,search:params.toString(),hash:location.hash},{replace:true,preventScrollReset:true});
     }
-    const addToCart=useBuy();
+    const buyNow=useBuy();
+    const {user,setIsAuthOpen,transact}=useUser();
+    async function addToCart(item) {
+      if(!user){setIsAuthOpen(true);return;}
+      try {
+        await transact(record=>{record.chips ||= {};record.chips[item.id]=(record.chips[item.id]||0)+1;});
+      } catch(error) {
+        window.dispatchEvent(new CustomEvent('purchase-notice',{detail:error.message||'Не удалось добавить товар в корзину.'}));
+      }
+    }
     const detail=byId(params.get('product'));
     const catalogParams=new URLSearchParams(params);
     catalogParams.delete('product');
@@ -111,7 +132,10 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
       h('div',{className:'pack-grid'},...visible.map(p=>h('article',{key:p.id,className:'den-catalog-card pack-card',style:{'--ink':p.color}},
         h('img',{src:p.image,alt:p.name,loading:'lazy',decoding:'async',width:480,height:640}),
         h('div',{className:'pack-body'},h('small',null,creators[p.id]?'Фан-серия / '+creators[p.id]:p.category+' / '+p.weight),h('h3',null,h(Link,{to:productUrl(p.id),className:'pack-detail-link'},p.name)),
-          h('p',null,p.description),h('div',{className:'pack-buy'},h('strong',null,money(p.price)),h('button',{onClick:()=>addToCart(p)},'Купить')))))));
+          h('p',null,p.description),h('div',{className:'pack-buy'},h('strong',null,money(p.price)),
+            h('div',{className:'pack-actions'},
+              h('button',{className:'pack-add',onClick:()=>addToCart(p)},'В корзину'),
+              h('button',{className:'pack-direct',onClick:()=>buyNow(p,1)},'Купить')))))));
   }
   function WholesaleBlock(){
     return h('section',{id:'wholesale',className:'wholesale-block store-width'},

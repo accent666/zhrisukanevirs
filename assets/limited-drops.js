@@ -25,9 +25,9 @@ const editions = [
     mascotPose: 'Держит треугольник начос'
   },
   {
-    id: 'lux', name: 'Тжрисука Роскошный', price: 249, color: '#f5c84b', spiceLevel: 1,
-    description: 'Роскошная лимитка в чёрно-золотом оформлении с золотой молнией и хрустящими начос.',
-    mascotPose: 'Дегустирует золотой начос'
+    id: 'lux', name: 'T Жри', price: 399, color: '#ffe14a', spiceLevel: 1,
+    description: 'Самая редкая и дорогая пачка серии — жёлтый выпуск с Олегом Тиньковым.',
+    mascotPose: 'Олег Тиньков представляет золотую лимитку'
   },
   {
     id: 'siphon', name: 'Жрисука Сифон', price: 229, color: '#21d5e8', spiceLevel: 2,
@@ -54,14 +54,14 @@ export const limitedDrops = editions.map(item => ({
 }));
 
 const everyday = [
-  ['cheese','Сырный хруст','Выдержанный сыр и тонкие золотистые ломтики.','#ffbd36'],
-  ['cream','Сметана и зелень','Нежная сметана, укроп и немного зелёного лука.','#a3e466'],
-  ['crab','Краб','Сладковатый вкус краба с морской солью.','#ff847d'],
-  ['tomato','Томат и паприка','Спелые томаты и дымная сладкая паприка.','#ff735e'],
-  ['salt','Морская соль','Тонкий картофельный ломтик и хрустящие кристаллы соли.','#7ddcff'],
-  ['bacon','Бекон и лук','Копчёный бекон и сладкий жареный лук.','#ffac66']
+  ['cheese','Сырный хруст','Выдержанный сыр и тонкие золотистые ломтики.','#ffbd36',179],
+  ['cream','Сметана и зелень','Нежная сметана, укроп и немного зелёного лука.','#a3e466',109],
+  ['crab','Краб','Сладковатый вкус краба с морской солью.','#ff847d',139],
+  ['tomato','Томат и паприка','Спелые томаты и дымная сладкая паприка.','#ff735e',149],
+  ['salt','Морская соль','Тонкий картофельный ломтик и хрустящие кристаллы соли.','#7ddcff',99],
+  ['bacon','Бекон и лук','Копчёный бекон и сладкий жареный лук.','#ffac66',199]
 ];
-export const everydayChips = everyday.map(([id,name,description,color])=>({
-  id,name,description,color,category:'классические',weight:'100 г',price:139,spiceLevel:0,
+export const everydayChips = everyday.map(([id,name,description,color,price])=>({
+  id,name,description,color,category:'классические',weight:'100 г',price,spiceLevel:0,
   image:new URL('../images/drop-'+id+'.webp', import.meta.url).href
 }));

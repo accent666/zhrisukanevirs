@@ -165,13 +165,6 @@
 }
 
 
-.case-prize-choice{display:grid;gap:.45rem;width:100%;padding:.65rem;border:1px solid #45364d;border-radius:.9rem;background:#100d14;color:#fff;text-align:left;cursor:pointer;font:inherit}
-.case-prize-choice img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:.5rem}
-.case-prize-choice strong{font-size:.9rem;line-height:1.25}
-.case-prize-choice small{color:#d5c9dd;font-weight:700}
-.case-prize-choice.is-selected{border-color:#cfff00;box-shadow:0 0 0 2px #cfff0033;background:#1b2010}
-
-
 /* Roulette return: keep the pointer, reel and all game controls centred. */
 .club-page .club-wrap>h1,.club-page .case-intro,.club-page .case-price-summary,
 .club-page .demo-note,.club-page .demo-balance,.club-page .club-result-text,
@@ -210,13 +203,3 @@
  .trade-panel .upgrade-columns{grid-template-columns:1fr}
  .cart-shell footer{grid-template-columns:1fr 1fr}
 }
-
-
-/* Keep the upgrade reel centred with its fixed centre marker. */
-.trade-panel .upgrade-drop-reel{width:min(100%,46rem);height:132px;margin:0 auto 1rem}
-.trade-panel .trade-grid{width:100%;max-width:58rem;text-align:left}
-.trade-panel .trade-calculation{width:min(100%,42rem);text-align:left}
-.trade-panel .upgrade-prize-card{width:min(100%,18rem);margin-inline:auto}
-.cart-shell footer .cart-checkout{display:block;visibility:visible;opacity:1;min-height:3.25rem}
-.case-detail-panel .case-detail-grid{margin-inline:auto}
-@media(max-width:680px){.trade-panel .upgrade-drop-reel{height:112px}.trade-panel .trade-grid{grid-template-columns:1fr}}

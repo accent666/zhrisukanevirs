@@ -151,6 +151,27 @@ export function createAccountUI(React, Context, useUser, useNavigate, useLocatio
     const progress = discount === 50 ? 100 : teeth % 100;
 
 
+    async function sellOne(id,item,resale) {
+      if(busy)return;
+      setBusy(true);
+      setMessage(null);
+      try {
+        await transact(record=>{
+          record.inventory ||= {};
+          const count=record.inventory[id]||0;
+          if(count<1)throw new Error('Этой пачки больше нет в инвентаре.');
+          record.inventory[id]=count-1;
+          if(record.inventory[id]===0)delete record.inventory[id];
+          record.balance=(record.balance||0)+resale;
+        });
+        setMessage({text:'Продана 1 пачка «'+item.name+'». На баланс начислено '+resale+' ✦.'});
+      } catch(error) {
+        setMessage({error:true,text:errorText(error)});
+      } finally {
+        setBusy(false);
+      }
+    }
+
     async function saveProfile(event) {
       event.preventDefault();
       const profile = Object.fromEntries(new FormData(event.currentTarget));
@@ -194,15 +215,18 @@ export function createAccountUI(React, Context, useUser, useNavigate, useLocatio
               el('p', null, 'Пока ни одного заказа. Пора пополнить запасы хруста.'),
               button('В каталог', () => navigate('/catalog'), 'den-primary'))),
           tab === 'inventory' && el('div', {className:'den-inventory'},
-            el('p',null,'Здесь хранятся товары, купленные в магазине, и призы из клуба. После покупки из корзины товары сразу появляются здесь.'),
+            el('p',null,'Здесь хранятся купленные пачки. Одну пачку можно продать обратно и получить хрусты на баланс.'),
             Object.entries(inventory).filter(([,quantity])=>quantity>0).length
               ? el('div',{className:'den-inventory-grid'},...Object.entries(inventory).filter(([,quantity])=>quantity>0).map(([id,quantity])=>{
                   const item=inventoryProducts.find(product=>product.id===id);
+                  const resale=Math.max(1,Math.floor((item?.price||0)*0.5));
                   return el('article',{className:'den-inventory-item',key:id},
                     item&&el('img',{src:item.image,alt:''}),
-                    el('div',null,el('strong',null,item?.name||id),el('span',null,quantity+' шт.')));
+                    el('div',null,el('strong',null,item?.name||id),el('span',null,quantity+' шт.'),
+                      item&&button('Продать 1 · '+resale+' ✦',()=>sellOne(id,item,resale),'den-sell',{disabled:busy})));
                 }))
-              : el('div',{className:'den-empty'},el('p',null,'Пока нет призов. Открой кейс или попробуй апгрейдер.')),
+              : el('div',{className:'den-empty'},el('p',null,'Инвентарь пока пуст. Добавь пачки из каталога.')),
+            message&&el('p',{role:message.error?'alert':'status',className:message.error?'den-error':'den-success'},message.text)
           ),
           tab === 'profile' && el('form', {onSubmit: saveProfile, className: 'den-fields den-edit'},
             ...fields.map(([name, label, autocomplete]) => el('label', {key: name}, label,

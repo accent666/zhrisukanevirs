@@ -1,5 +1,5 @@
 const filters = [['all','Все'],['классические','Классика'],['лимитированные','Лимитки'],['острые','Острые'],['мясные','Мясные'],['концептуальные','Необычные']];
-const creators = {sus:'Супер Сус',lit:'Михаил Литвин',eclipse:'Влад А4',petrik:'Петрик · лимитка',kapusta:'Капусточка · лимитка',danik:'Даник · лимитка',lux:'Роскошный · лимитка',siphon:'Сифон · лимитка','three-hairs':'Три волосины · лимитка'};
+const creators = {sus:'Супер Сус',lit:'Михаил Литвин',eclipse:'Влад А4',petrik:'Петрик · лимитка',kapusta:'Капусточка · лимитка',danik:'Даник · лимитка',lux:'Тжрисука · лимитка',siphon:'Сифон · лимитка','three-hairs':'Три волосины · лимитка'};
 const photoSources = [
   ['Супер Сус · Фокус','https://focus.ua/ratings/481700-top-50-blogerov-ukrainy-rejting-fokusa/grupa-7/2758/super-sus-vitaliy-lushkov'],
   ['Михаил Литвин · 24СМИ','https://24smi.org/celebrity/100883-mikhail-litvin.html'],
@@ -135,7 +135,7 @@ export function storefront(React, Link, useLocation, useNavigate, Brand, product
           h('p',null,p.description),h('div',{className:'pack-buy'},h('strong',null,money(p.price)),
             h('div',{className:'pack-actions'},
               h('button',{className:'pack-add',onClick:()=>addToCart(p)},'В корзину'),
-              h('button',{className:'pack-direct',onClick:()=>buyNow(p,1)},'Купить')))))));
+              h('button',{className:'pack-direct',onClick:()=>buyNow(p,1)},'Купить'))))))));
   }
   function WholesaleBlock(){
     return h('section',{id:'wholesale',className:'wholesale-block store-width'},

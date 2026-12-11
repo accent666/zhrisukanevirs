@@ -20,6 +20,7 @@ const empty = () => ({crumbs: 0, chips: {}});
 export function createClub(React, products, useAccount, useCart, useLocation, Link) {
   const h = React.createElement;
   const {useState, useEffect, useRef} = React;
+  const money = amount => h('span',{className:'site-money'},h('span',{className:'site-coin','aria-hidden':true},'Ж'),String(amount));
   const product = id => products.find(item => item.id === id);
 
   function Customers() {
@@ -68,6 +69,7 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
     const {user,chips,balance,transact}=useAccount();
     const [notice,tell]=useState('');
     const [busy,setBusy]=useState(false);
+    const [busyItem,setBusyItem]=useState('');
     const ref=useRef(null);
     useEffect(()=>{const listen=e=>tell(e.detail);window.addEventListener('purchase-notice',listen);
       return ()=>window.removeEventListener('purchase-notice',listen);},[]);
@@ -78,8 +80,31 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
       try {await transact(record=>{ delete record.chips[id]; });tell('Товар удалён из корзины.');}
       catch(e){tell(e.message);}
     }
+    async function buyItem(p) {
+      const quantity=chips[p.id]||0;
+      if(!quantity||busy||busyItem)return;
+      if(!user){tell('Войди в аккаунт, чтобы купить товар.');return;}
+      setBusyItem(p.id);tell('');
+      try {
+        await transact(record=>{
+          const count=record.chips?.[p.id]||0;
+          if(!count)throw new Error('Этого товара уже нет в корзине.');
+          const amount=p.price*count;
+          if((record.balance||0)<amount)throw new Error('Не хватает баланса. Нужно '+amount+' ₽, доступно '+(record.balance||0)+' ₽.');
+          record.balance-=amount;
+          record.inventory ||= {};
+          record.inventory[p.id]=(record.inventory[p.id]||0)+count;
+          delete record.chips[p.id];
+          record.orders ||= [];
+          record.orders.unshift({id:crypto.randomUUID(),date:new Date().toLocaleDateString('ru-RU'),status:'Куплено · в инвентаре',total:amount,items:[{name:p.name,quantity:count,price:p.price}]});
+          record.teeth=(record.teeth||0)+Math.floor(amount/100);
+        });
+        tell(p.name+' ×'+quantity+' добавлено в инвентарь.');
+      } catch(e){tell(e.message||'Не удалось купить товар.');}
+      finally{setBusyItem('');}
+    }
     async function checkout() {
-      if(busy||!rows.length)return;
+      if(busy||busyItem||!rows.length)return;
       if(!user){tell('Войди в аккаунт, чтобы оформить покупку.');return;}
       setBusy(true);tell('');
       try {
@@ -90,12 +115,14 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
           if((record.balance||0)<amount)throw new Error('Не хватает баланса для покупки товаров из корзины. Нужно '+amount+' ₽, доступно '+(record.balance||0)+' ₽.');
           const orderItems=current.map(p=>({name:p.name,quantity:record.chips[p.id],price:p.price}));
           record.balance-=amount;
+          record.inventory ||= {};
+          for(const p of current) record.inventory[p.id]=(record.inventory[p.id]||0)+(record.chips[p.id]||0);
           record.chips={};
           record.orders ||= [];
-          record.orders.unshift({id:crypto.randomUUID(),date:new Date().toLocaleDateString('ru-RU'),status:'Куплено',total:amount,items:orderItems});
+          record.orders.unshift({id:crypto.randomUUID(),date:new Date().toLocaleDateString('ru-RU'),status:'Куплено · добавлено в инвентарь',total:amount,items:orderItems});
           record.teeth=(record.teeth||0)+Math.floor(amount/100);
         });
-        tell('Покупка успешно оформлена! Товары добавлены в заказы.');
+        tell('Покупка успешна! Все товары из корзины добавлены в инвентарь.');
       } catch(e){tell(e.message||'Не удалось оформить покупку.');}
       finally{setBusy(false);}
     }
@@ -105,11 +132,13 @@ export function createClub(React, products, useAccount, useCart, useLocation, Li
         h('div',{className:'cart-lines'},notice&&h('p',{role:'status',className:'cart-notice'},notice),
           !rows.length&&h('p',null,'Корзина пуста.'),
           ...rows.map(p=>h('article',{key:p.id},h('img',{src:p.image,alt:''}),h('div',null,h('h3',null,p.name),
-            h('small',null,chips[p.id]+' шт. · '+p.weight+' · '+(p.price*chips[p.id])+' ₽'),
-            h('div',{className:'cart-qty'},h('button',{onClick:()=>remove(p.id),className:'cart-remove'},'Удалить')))))),
-        h('footer',null,user&&h('strong',null,'Баланс · '+balance+' ₽'),
-          h('strong',null,'Итого · '+total+' ₽'),
-          h('button',{type:'button',className:'cart-checkout',onClick:checkout,disabled:busy||!rows.length,'aria-label':'Купить товары из корзины на '+total+' рублей'},busy?'Оформляем…':'Купить товары · '+total+' ₽'))));
+            h('small',null,chips[p.id]+' шт. · '+p.weight+' · ',money(p.price*chips[p.id])),
+            h('div',{className:'cart-qty'},
+              h('button',{onClick:()=>buyItem(p),className:'cart-buy',disabled:busy||!!busyItem},busyItem===p.id?'Покупаем…':h(React.Fragment,null,'Купить · ',money(p.price*chips[p.id]))),
+              h('button',{onClick:()=>remove(p.id),className:'cart-remove',disabled:busy||!!busyItem},'Удалить')))))),
+        h('footer',null,user&&h('strong',null,'Баланс · ',money(balance)),
+          h('strong',null,'Итого · ',money(total)),
+          h('button',{type:'button',className:'cart-checkout',onClick:checkout,disabled:busy||!!busyItem||!rows.length,'aria-label':'Купить товары из корзины на '+total+' рублей'},busy?'Оформляем…':h(React.Fragment,null,'Купить всё · ',money(total))))));
   }
 
   function Workshop() {
